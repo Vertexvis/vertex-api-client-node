@@ -9023,9 +9023,7 @@ export interface SceneItemExpressionOperation {
    * @memberof SceneItemExpressionOperation
    */
   expression:
-    | SceneItemQueryOperand
-    | SceneItemAndExpression
-    | SceneItemOrExpression;
+    SceneItemQueryOperand | SceneItemAndExpression | SceneItemOrExpression;
   /**
    * List of changes to perform on `scene-items` matching the query for the operation
    * @type {Array<ChangeVisibilityOp | ChangeMaterialOp | ClearMaterialOp | ChangeTransformOp | ClearTransformOp | SelectOp | DeselectOperation | ClearRenOp | ViewDefaultRenOp | ViewRenByIdOp | ViewRenBySuppliedIdOp | ViewRepByIdOp | ViewRepByPredefinedIdOp | ClearRepOp>}
@@ -28082,8 +28080,7 @@ export const SceneAlterationsApiAxiosParamCreator = function (
     createSceneAlteration: async (
       id: string,
       createSceneAlterationRequestCreateSceneExpressionAlterationRequest:
-        | CreateSceneAlterationRequest
-        | CreateSceneExpressionAlterationRequest,
+        CreateSceneAlterationRequest | CreateSceneExpressionAlterationRequest,
       options: AxiosRequestConfig = {}
     ): Promise<RequestArgs> => {
       // verify required parameter 'id' is not null or undefined
@@ -28334,8 +28331,7 @@ export const SceneAlterationsApiFp = function (configuration?: Configuration) {
     async createSceneAlteration(
       id: string,
       createSceneAlterationRequestCreateSceneExpressionAlterationRequest:
-        | CreateSceneAlterationRequest
-        | CreateSceneExpressionAlterationRequest,
+        CreateSceneAlterationRequest | CreateSceneExpressionAlterationRequest,
       options?: AxiosRequestConfig
     ): Promise<
       (axios?: AxiosInstance, basePath?: string) => AxiosPromise<QueuedJob>
@@ -28455,8 +28451,7 @@ export const SceneAlterationsApiFactory = function (
     createSceneAlteration(
       id: string,
       createSceneAlterationRequestCreateSceneExpressionAlterationRequest:
-        | CreateSceneAlterationRequest
-        | CreateSceneExpressionAlterationRequest,
+        CreateSceneAlterationRequest | CreateSceneExpressionAlterationRequest,
       options?: any
     ): AxiosPromise<QueuedJob> {
       return localVarFp
@@ -28535,8 +28530,7 @@ export interface SceneAlterationsApiCreateSceneAlterationRequest {
    * @memberof SceneAlterationsApiCreateSceneAlteration
    */
   readonly createSceneAlterationRequestCreateSceneExpressionAlterationRequest:
-    | CreateSceneAlterationRequest
-    | CreateSceneExpressionAlterationRequest;
+    CreateSceneAlterationRequest | CreateSceneExpressionAlterationRequest;
 }
 
 /**

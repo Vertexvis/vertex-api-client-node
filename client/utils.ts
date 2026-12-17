@@ -150,7 +150,7 @@ export async function getBySuppliedId<
 
 function getCursor(url?: string): string | undefined {
   const u = parseUrl(url);
-  return head(u ? u[PageCursor] ?? u[`?${PageCursor}`] : undefined);
+  return head(u ? (u[PageCursor] ?? u[`?${PageCursor}`]) : undefined);
 }
 
 /**

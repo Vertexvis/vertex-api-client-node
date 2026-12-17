@@ -53,12 +53,19 @@ main();
 
 ## Local Development
 
+`nvm use` will select a known compatible node.js version from `.nvmrc`. corepack and Yarn 4 are expected to be installed. If Corepack is missing, see https://yarnpkg.com/corepack for using it to manage Yarn versions.
+
 ```bash
+corepack enable
+
 # Install dependencies
-yarn
+yarn install --immutable
 
 # Transpile TypeScript to JavaScript
 yarn build
+
+# Build, run tests, and verify the generated client
+yarn verify
 
 # Format code
 yarn format
