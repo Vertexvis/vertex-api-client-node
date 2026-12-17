@@ -505,7 +505,11 @@ export const createSceneItemBatch = async ({
         polling,
       });
       if (isPollError(r.res)) {
-        failFast ? throwOnError(r) : errors.push({ ops, res: r.res });
+        if (failFast) {
+          throwOnError(r);
+        } else {
+          errors.push({ ops, res: r.res });
+        }
       }
       return r;
     }
