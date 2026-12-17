@@ -11,7 +11,7 @@ The Vertex REST API client for Node.js is generated using [`openapi-generator`](
 
 ## Usage
 
-If you're not an existing Vertex customer, [sign up for a free account](https://aws.amazon.com/marketplace/pp/B08PP264Z1?stl=true).
+You will need to be an existing Vertex customer to use this.
 
 Install the client and export your credentials.
 
