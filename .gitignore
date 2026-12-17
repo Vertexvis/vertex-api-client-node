@@ -5,4 +5,5 @@ dist/
 api-upload-files.ts
 functional-test.ts
 node_modules/
+.yarn/install-state.gz
 wwwroot/*.js

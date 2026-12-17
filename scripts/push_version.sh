@@ -1,6 +1,4 @@
 #!/usr/bin/env bash
-# shellcheck source=./utils.sh
-. "$(pwd)"/scripts/utils.sh
 set -o errexit -o noclobber -o nounset
 
 function git_current_branch() {
@@ -20,17 +18,6 @@ function generate_client() {
   yarn verify
 }
 
-function version_package() {
-  old_ver=$(get_version)
-
-  yarn version --"${1:-patch}"
-
-  new_ver=$(get_version)
-
-  # Update version in `user-agent` header
-  sed_inplace "s|vertex-api-client-node/${old_ver}|vertex-api-client-node/${new_ver}|" client/vertex-client.ts
-}
-
 function create_pull_request() {
   git commit --all --message "Update to latest spec"
   git push --set-upstream origin "$(git_current_branch)"
@@ -38,5 +25,5 @@ function create_pull_request() {
 }
 
 generate_client
-version_package "$@"
+./scripts/version.sh "$@"
 create_pull_request
