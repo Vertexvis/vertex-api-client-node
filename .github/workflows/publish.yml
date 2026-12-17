@@ -29,7 +29,7 @@ jobs:
           scope: '@vertexvis'
       - name: Enable Yarn via Corepack
         run: |
-          npm install --global corepack@0.34.6
+          npm install --global --ignore-scripts corepack@0.34.6
           corepack enable
       - name: Build and Verify
         run: |
@@ -54,7 +54,7 @@ jobs:
           node-version-file: .nvmrc
       - name: Enable Yarn via Corepack
         run: |
-          npm install --global corepack@0.34.6
+          npm install --global --ignore-scripts corepack@0.34.6
           corepack enable
       - name: Build docs
         run: |
