@@ -383,7 +383,7 @@ export function partition<T>(is: T[], isA: (i: T) => boolean): Partitions<T> {
 export function prettyJson(obj: unknown): string {
   try {
     return JSON.stringify(obj, null, 2);
-  } catch (error) {
+  } catch {
     return `${UnableToStringify} ${obj} to JSON.`;
   }
 }
