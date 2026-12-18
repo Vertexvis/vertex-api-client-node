@@ -1,4 +1,9 @@
-import axios, { AxiosInstance, AxiosRequestConfig } from 'axios';
+import axios, {
+  AxiosError,
+  AxiosInstance,
+  AxiosRequestConfig,
+  AxiosResponse,
+} from 'axios';
 
 import {
   AccountsApi,
@@ -69,14 +74,52 @@ export interface BuildReq {
   /** Base path to use, @see {@link BasePath}. */
   readonly basePath?: BasePath;
 
-  /** Your Vertex API client ID and secret. */
+  /**
+   * Your Vertex API client ID and secret. Defaults to the
+   * `VERTEX_CLIENT_ID` and `VERTEX_CLIENT_SECRET` environment variables.
+   * Ignored when `tokenProvider` is set.
+   */
   readonly client?: {
     readonly id?: string;
     readonly secret?: string;
   };
 
-  readonly initialToken?: OAuth2Token;
+  /**
+   * The first token to use, either an {@link OAuth2Token} or a Bearer access
+   * token string. A string token has no known expiry, so it is only replaced
+   * after an API call returns 401. When given, it is used before any token
+   * from `tokenProvider` or client credentials.
+   */
+  readonly initialToken?: OAuth2Token | string;
+
+  /**
+   * An async function that returns a new token, either an
+   * {@link OAuth2Token} or a Bearer access token string. When set, the client
+   * gets every new token from it and never uses client credentials. It is
+   * called for the first token when `initialToken` is not given, before a
+   * known expiry, and once after an API call returns 401.
+   *
+   * @example
+   * ```typescript
+   * const client = await VertexClient.build({
+   *   tokenProvider: async () => (await myTokenService.getToken()).accessToken,
+   * });
+   * ```
+   */
+  readonly tokenProvider?: TokenProvider;
+
+  /**
+   * How long to wait for `tokenProvider` before failing the API call, in
+   * milliseconds. Defaults to 30000. The provider's own work is not cancelled,
+   * and a result that arrives late is ignored.
+   */
+  readonly tokenProviderTimeoutMs?: number;
 }
+
+/**
+ * An async function that returns a new token for {@link VertexClient}.
+ */
+export type TokenProvider = () => Promise<OAuth2Token | string>;
 
 /**
  * {@link VertexClient} constructor arguments.
@@ -85,11 +128,16 @@ interface CtorReq {
   readonly auth: Oauth2Api;
   readonly axiosInst: AxiosInstance;
   readonly basePath: string;
-  readonly token: OAuth2Token;
+  readonly fetchToken?: () => Promise<OAuth2Token | string>;
+  readonly token: OAuth2Token | string;
 }
+
+type RetryableConfig = AxiosRequestConfig & { _vertexTokenRetried?: boolean };
 
 const TenMinsInMs = 600_000;
 const SecToMs = 1000;
+const DefaultTokenProviderTimeoutMs = 30_000;
+const TokenPath = '/oauth2/token';
 
 /**
  * The official API client for Vertex's API.
@@ -161,17 +209,29 @@ export class VertexClient {
   public config: Configuration;
   public token: OAuth2Token;
 
-  private tokenFetchedEpochMs: number;
+  private tokenExpiresAtMs?: number;
+  private readonly fetchToken?: () => Promise<OAuth2Token | string>;
+  private refreshing?: Promise<string>;
 
-  private constructor({ auth, axiosInst, basePath, token }: CtorReq) {
+  private constructor({
+    auth,
+    axiosInst,
+    basePath,
+    fetchToken,
+    token,
+  }: CtorReq) {
     this.oAuth2 = auth;
-    this.token = token;
-    this.tokenFetchedEpochMs = nowEpochMs();
+    this.fetchToken = fetchToken;
+    this.token = this.acceptToken(token);
     this.config = new Configuration({
       accessToken: this.accessTokenRefresher,
       basePath,
     });
     this.axiosInstance = axiosInst;
+    axiosInst.interceptors.response.use(
+      (response) => response,
+      this.retryOnUnauthorized
+    );
     this.accounts = new AccountsApi(this.config, undefined, axiosInst);
     this.applications = new ApplicationsApi(this.config, undefined, axiosInst);
     this.batches = new BatchesApi(this.config, undefined, axiosInst);
@@ -261,6 +321,21 @@ export class VertexClient {
   /**
    * Build a VertexClient.
    *
+   * The client needs at least one of: client credentials (from `client` or
+   * the environment), `initialToken` or `tokenProvider`. It uses tokens in
+   * this order:
+   *
+   * 1. `initialToken`, when given, is the first token.
+   * 2. `tokenProvider`, when set, supplies every new token. Client
+   *    credentials are then never used.
+   * 3. Otherwise, client credentials supply new tokens, when present.
+   *
+   * The client gets a new token within 10 minutes of a known expiry. When an
+   * API call returns 401, it gets one new token and retries the call once; a
+   * second 401 fails. A call whose body is a stream is not retried, because
+   * the stream cannot be sent twice. With no source for a new token, a 401
+   * fails.
+   *
    * @param args - {@link BuildReq}.
    */
   public static build = async (args?: BuildReq): Promise<VertexClient> => {
@@ -308,33 +383,228 @@ export class VertexClient {
       }
     );
 
+    const tokenProvider = args?.tokenProvider;
+    const id = args?.client?.id ?? process?.env?.VERTEX_CLIENT_ID;
+    const secret = args?.client?.secret ?? process?.env?.VERTEX_CLIENT_SECRET;
+    const useCredentials = !tokenProvider && Boolean(id) && Boolean(secret);
+    const tokenProviderTimeoutMs =
+      args?.tokenProviderTimeoutMs ?? DefaultTokenProviderTimeoutMs;
+    if (args?.initialToken === undefined && !tokenProvider && !useCredentials) {
+      throw new Error(
+        'VertexClient.build needs client credentials (client.id and ' +
+          'client.secret, or VERTEX_CLIENT_ID and VERTEX_CLIENT_SECRET), an ' +
+          'initialToken or a tokenProvider.'
+      );
+    }
+    if (args?.initialToken !== undefined && !isValidToken(args.initialToken)) {
+      throw new Error(
+        'initialToken must be a non-empty string or have a non-empty access_token.'
+      );
+    }
+    if (
+      !(tokenProviderTimeoutMs > 0) ||
+      !Number.isFinite(tokenProviderTimeoutMs)
+    ) {
+      throw new Error('tokenProviderTimeoutMs must be a positive number.');
+    }
+
     const auth = new Oauth2Api(
       new Configuration({
         basePath,
-        username: args?.client?.id ?? process?.env?.VERTEX_CLIENT_ID,
-        password: args?.client?.secret ?? process?.env?.VERTEX_CLIENT_SECRET,
+        username: useCredentials ? id : undefined,
+        password: useCredentials ? secret : undefined,
       }),
       basePath,
       axiosInst
     );
 
-    const token = args?.initialToken || (await createToken(auth));
+    const fetchToken = tokenProvider
+      ? createProviderFetch(tokenProvider, tokenProviderTimeoutMs)
+      : useCredentials
+        ? () => createToken(auth)
+        : undefined;
 
-    return new VertexClient({ auth, axiosInst, basePath, token });
+    const token =
+      args?.initialToken ??
+      (await (fetchToken as () => Promise<OAuth2Token | string>)());
+
+    return new VertexClient({ auth, axiosInst, basePath, fetchToken, token });
   };
 
-  private accessTokenRefresher = async (): Promise<string> => {
-    const nowMs = nowEpochMs();
-    const expiresAtMs =
-      this.tokenFetchedEpochMs + this.token.expires_in * SecToMs;
-    const tokenValid = nowMs + TenMinsInMs < expiresAtMs;
-    if (tokenValid) return this.token.access_token;
+  private accessTokenRefresher = (): Promise<string> => {
+    const expiresAtMs = this.tokenExpiresAtMs;
+    const tokenValid =
+      expiresAtMs === undefined || nowEpochMs() + TenMinsInMs < expiresAtMs;
+    if (tokenValid || !this.fetchToken) {
+      return Promise.resolve(this.token.access_token);
+    }
 
-    console.log('Refreshing access token');
-    this.token = await createToken(this.oAuth2);
-    this.tokenFetchedEpochMs = nowEpochMs();
-    return this.token.access_token;
+    return this.refreshToken(this.token.access_token);
   };
+
+  private acceptToken(token: OAuth2Token | string): OAuth2Token {
+    const t: OAuth2Token =
+      typeof token === 'string'
+        ? ({ access_token: token, token_type: 'bearer' } as OAuth2Token)
+        : token;
+    this.tokenExpiresAtMs =
+      typeof t.expires_in === 'number' && Number.isFinite(t.expires_in)
+        ? nowEpochMs() + t.expires_in * SecToMs
+        : undefined;
+    return t;
+  }
+
+  /**
+   * Get a new token, sharing one fetch between concurrent callers. When the
+   * token has already changed since `staleAccessToken` was used, the current
+   * token is returned without fetching again.
+   */
+  private refreshToken = (staleAccessToken: string): Promise<string> => {
+    if (this.token.access_token !== staleAccessToken) {
+      return Promise.resolve(this.token.access_token);
+    }
+    const fetchToken = this.fetchToken;
+    if (!fetchToken) {
+      return Promise.reject(new Error('No token source to refresh.'));
+    }
+    if (!this.refreshing) {
+      console.log('Refreshing access token');
+      this.refreshing = fetchToken()
+        .then((token) => {
+          this.token = this.acceptToken(token);
+          return this.token.access_token;
+        })
+        .finally(() => {
+          this.refreshing = undefined;
+        });
+    }
+    return this.refreshing;
+  };
+
+  private retryOnUnauthorized = async (
+    error: AxiosError
+  ): Promise<AxiosResponse> => {
+    const config = error?.config as RetryableConfig | undefined;
+    if (
+      !error?.isAxiosError ||
+      error.response?.status !== 401 ||
+      !config ||
+      isTokenRequest(config.url)
+    ) {
+      throw error;
+    }
+
+    if (config._vertexTokenRetried) {
+      throw withCause(error, 'Unauthorized after one token refresh and retry');
+    }
+    if (!this.fetchToken) {
+      throw withCause(error, 'Unauthorized, and no token source to refresh');
+    }
+
+    const stale = bearerToken(config) ?? this.token.access_token;
+    const fresh = await this.refreshToken(stale);
+
+    if (isStream(config.data)) {
+      throw withCause(
+        error,
+        'Unauthorized, and not retried: a stream request body cannot be resent'
+      );
+    }
+
+    return this.axiosInstance.request({
+      ...config,
+      _vertexTokenRetried: true,
+      headers: {
+        ...toPlainHeaders(config.headers),
+        Authorization: `Bearer ${fresh}`,
+      },
+    } as RetryableConfig);
+  };
+}
+
+function createProviderFetch(
+  provider: TokenProvider,
+  timeoutMs: number
+): () => Promise<OAuth2Token | string> {
+  return async () => {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const timeout = new Promise<never>((_resolve, reject) => {
+      timer = setTimeout(
+        () =>
+          reject(new Error(`tokenProvider timed out after ${timeoutMs} ms.`)),
+        timeoutMs
+      );
+      if (typeof timer.unref === 'function') timer.unref();
+    });
+
+    try {
+      const token = await Promise.race([callProvider(provider), timeout]);
+      if (!isValidToken(token)) {
+        throw new Error('tokenProvider failed: it returned an invalid token.');
+      }
+      return token;
+    } finally {
+      clearTimeout(timer);
+    }
+  };
+}
+
+async function callProvider(
+  provider: TokenProvider
+): Promise<OAuth2Token | string> {
+  try {
+    return await provider();
+  } catch (e) {
+    const message = e instanceof Error ? e.message : String(e);
+    throw Object.assign(new Error(`tokenProvider failed: ${message}`), {
+      cause: e,
+    });
+  }
+}
+
+function isValidToken(token: unknown): token is OAuth2Token | string {
+  if (typeof token === 'string') return token.trim().length > 0;
+  if (token === null || typeof token !== 'object') return false;
+  const accessToken = (token as { access_token?: unknown }).access_token;
+  return typeof accessToken === 'string' && accessToken.trim().length > 0;
+}
+
+function isTokenRequest(url?: string): boolean {
+  if (!url) return false;
+  return url.split('?')[0].endsWith(TokenPath);
+}
+
+function isStream(data: unknown): boolean {
+  return (
+    data !== null &&
+    typeof data === 'object' &&
+    typeof (data as { pipe?: unknown }).pipe === 'function'
+  );
+}
+
+function bearerToken(config: AxiosRequestConfig): string | undefined {
+  const value = toPlainHeaders(config.headers).Authorization;
+  return typeof value === 'string' && value.startsWith('Bearer ')
+    ? value.slice('Bearer '.length)
+    : undefined;
+}
+
+function toPlainHeaders(headers: unknown): Record<string, unknown> {
+  if (!headers) return {};
+  const h = headers as { toJSON?: () => Record<string, unknown> };
+  return typeof h.toJSON === 'function'
+    ? h.toJSON()
+    : { ...(headers as Record<string, unknown>) };
+}
+
+function withCause(
+  error: AxiosError & { vertexErrorMessage?: string },
+  cause: string
+): AxiosError {
+  error.vertexErrorMessage = error.vertexErrorMessage
+    ? `${cause}.\n${error.vertexErrorMessage}`
+    : `${cause}.`;
+  return error;
 }
 
 /**
