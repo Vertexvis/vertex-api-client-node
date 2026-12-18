@@ -156,7 +156,7 @@ function getCursor(url?: string): string | undefined {
 /**
  * Get an Error message produced by {@link VertexClient}.
  *
- * @param error: The error.
+ * @param error - The error.
  */
 export function getErrorMessage(
   error: VertexError | AxiosError | unknown
@@ -237,7 +237,7 @@ export function head<T>(items: T | T[]): T {
 /**
  * Check if array is the 4x4 identity matrix.
  *
- * @param transform: A 2D number array.
+ * @param transform - A 2D number array.
  * @returns `true` if 4x4 identity matrix.
  */
 export function is4x4Identity(transform: number[][]): boolean {
@@ -252,7 +252,7 @@ export function is4x4Identity(transform: number[][]): boolean {
 /**
  * Check if a value is URI encoded.
  *
- * @param s: value to check.
+ * @param s - value to check.
  * @returns `true` if URI encoded.
  */
 export function isEncoded(s: string): boolean {
@@ -301,8 +301,8 @@ export function hasVertexErrorMessage(error: unknown): error is VertexError {
 /**
  * Log an Error produced by {@link VertexClient}.
  *
- * @param error: The error to log.
- * @param logger: The logger to use.
+ * @param error - The error to log.
+ * @param logger - The logger to use.
  */
 export function logError(
   error: VertexError | AxiosError | unknown,
@@ -458,7 +458,6 @@ export async function tryStream<T>(fn: () => Promise<T>): Promise<T> {
   } catch (error) {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const ae = error as AxiosError<any>;
-    // eslint-disable-next-line promise/param-names
     return new Promise((_resolve, reject) => {
       let res = '';
       ae.response?.data.setEncoding(Utf8);
@@ -501,7 +500,7 @@ function arrayLenEq(
 
 /**
  * Formats a number in seconds as a time formatted string.
- * @param seconds number of seconds to be formatted
+ * @param seconds - number of seconds to be formatted
  * @returns `string` in the form of HH:MM:SS based on input
  */
 export function formatTime(seconds: number): string {

@@ -20,6 +20,7 @@ export default [
       'no-return-await': 'warn',
       'require-await': 'warn',
       'simple-import-sort/imports': 'warn',
+      'tsdoc/syntax': 'error',
     },
   },
   { plugins: { prettier }, rules: { 'prettier/prettier': 'error' } },
