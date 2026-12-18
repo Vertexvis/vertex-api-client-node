@@ -458,7 +458,6 @@ export async function tryStream<T>(fn: () => Promise<T>): Promise<T> {
   } catch (error) {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const ae = error as AxiosError<any>;
-    // eslint-disable-next-line promise/param-names
     return new Promise((_resolve, reject) => {
       let res = '';
       ae.response?.data.setEncoding(Utf8);

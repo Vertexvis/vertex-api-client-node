@@ -225,7 +225,6 @@ export async function createSceneAndSceneItems({
         req.data.attributes.suppliedId &&
         reqMap.has(req.data.attributes.suppliedId)
       ) {
-        // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
         const children = reqMap.get(req.data.attributes.suppliedId)!;
         reqMap.delete(req.data.attributes.suppliedId);
         return children;
@@ -451,8 +450,7 @@ function toMetadataOrUndefined(
         type: 'string',
         value,
       }
-    : // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
-      undefined!;
+    : undefined!;
 }
 
 /**
@@ -514,7 +512,6 @@ export const createSceneItemBatch = async ({
       return r;
     }
 
-    // eslint-disable-next-line no-await-in-loop
     const batchRes = await Promise.all(
       batchOps.map((is) =>
         limit<QueuedBatchOps[], PollQueuedJobRes<Batch>>(poll, is)
@@ -546,7 +543,6 @@ export const createSceneItemBatch = async ({
         // `createSceneItems` used to construct operations only deals with this type of payload.
         req: op.data as CreateSceneItemRequestData,
         // `error.res` guaranteed to be non-null due to `isApiError()` condition above
-        // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
         res: error.res!,
       });
     });

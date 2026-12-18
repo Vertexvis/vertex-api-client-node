@@ -125,7 +125,6 @@ export async function pollQueuedJob<T>({
 
   let attempts = 1;
   let backoffMs = backoff?.[attempts] ?? 0;
-  // eslint-disable-next-line prefer-const
   let pollRes = await poll(attempts);
   /* eslint-disable no-await-in-loop */
   while (
@@ -184,12 +183,12 @@ function completeJob<TI>(r: PollRes<TI>): boolean {
   return isQueuedJob(r) && isStatusComplete(r);
 }
 
-// eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/no-explicit-any
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 function isQueuedJobError(obj: any): obj is QueuedJob {
   return isQueuedJob(obj) && isStatusError(obj);
 }
 
-// eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types, @typescript-eslint/no-explicit-any
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 function isQueuedJobRunning(obj: any): obj is QueuedJob {
   return isQueuedJob(obj) && isStatusRunning(obj);
 }
