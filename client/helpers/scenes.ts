@@ -437,8 +437,8 @@ export async function createSceneAndSceneItems({
 /**
  * Helper function for building a metadata string object.
  *
- * @param value Value to convert to metadata object
- * @param condition Setting to `false` will cause result to be `undefined`
+ * @param value - Value to convert to metadata object
+ * @param condition - Setting to `false` will cause result to be `undefined`
  * @returns Instance of a `MetadataValue` object
  */
 function toMetadataOrUndefined(
