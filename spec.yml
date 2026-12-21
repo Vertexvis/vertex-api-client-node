@@ -34,6 +34,12 @@ tags:
   - name: canvases
   - description: Requires Engage Module
     name: collaboration-contexts
+  - description:
+      Copy data across environments. A copy destination is the platform of
+      another environment that this account can copy data to. A copy source job copies
+      data from this account to one of its copy destinations. A copy destination job
+      tracks an incoming copy into this account.
+    name: copy-data
   - name: documents
   - name: exports
   - name: files
@@ -41,6 +47,7 @@ tags:
   - name: file-jobs
   - name: geometry-sets
   - name: hits
+  - name: image-generation
   - name: model-views
   - name: oauth2
   - name: part-renditions
@@ -2033,6 +2040,955 @@ paths:
         - OAuth2: []
       tags:
         - threads
+  /copy-destinations:
+    get:
+      description: |
+        Get `copy-destinations`.
+        **Preview:** This is a preview API and is subject to change.
+      operationId: getCopyDestinations
+      parameters:
+        - description: The cursor for the next page of items.
+          explode: true
+          in: query
+          name: page[cursor]
+          required: false
+          schema:
+            example: cHJkMDVFR2RLag==
+            type: string
+          style: form
+        - description: The number of items to return.
+          explode: true
+          in: query
+          name: page[size]
+          required: false
+          schema:
+            example: 10
+            format: int32
+            maximum: 200
+            minimum: 1
+            type: integer
+          style: form
+      responses:
+        '200':
+          content:
+            application/vnd.api+json:
+              schema:
+                $ref: '#/components/schemas/CopyDestinationList'
+          description: OK
+        '400':
+          content:
+            application/vnd.api+json:
+              example:
+                errors:
+                  - status: '400'
+                    code: BadRequest
+                    title: Invalid, missing, or out-of-range request parameters.
+              schema:
+                $ref: '#/components/schemas/Failure'
+          description: Bad Request
+        '401':
+          content:
+            application/vnd.api+json:
+              example:
+                errors:
+                  - status: '401'
+                    code: Unauthorized
+                    title: Invalid or missing credentials.
+              schema:
+                $ref: '#/components/schemas/Failure'
+          description: Unauthorized
+        '415':
+          content:
+            application/vnd.api+json:
+              example:
+                errors:
+                  - status: '415'
+                    code: UnsupportedMediaType
+                    title:
+                      The provided media type is not supported. Update the Content-Type
+                      header to application/vnd.api+json and try again.
+              schema:
+                $ref: '#/components/schemas/Failure'
+          description: Unsupported Media Type
+      security:
+        - OAuth2:
+            - copy-destinations.*
+            - copy-destinations.read
+      tags:
+        - copy-data
+    post:
+      description: |
+        Create a `copy-destination`, the platform and OAuth2 application this account copies to. A token is requested from the destination before the `copy-destination` is saved, so a request fails if the destination rejects the client ID or can't be reached.
+        **Preview:** This is a preview API and is subject to change.
+      operationId: createCopyDestination
+      requestBody:
+        content:
+          application/vnd.api+json:
+            schema:
+              $ref: '#/components/schemas/CreateCopyDestinationRequest'
+        required: true
+      responses:
+        '201':
+          content:
+            application/vnd.api+json:
+              schema:
+                $ref: '#/components/schemas/CopyDestination'
+          description: Created
+          headers:
+            location:
+              $ref: '#/components/headers/Location'
+        '400':
+          content:
+            application/vnd.api+json:
+              example:
+                errors:
+                  - status: '400'
+                    code: BadRequest
+                    title: Invalid, missing, or out-of-range request parameters.
+              schema:
+                $ref: '#/components/schemas/Failure'
+          description: Bad Request
+        '401':
+          content:
+            application/vnd.api+json:
+              example:
+                errors:
+                  - status: '401'
+                    code: Unauthorized
+                    title: Invalid or missing credentials.
+              schema:
+                $ref: '#/components/schemas/Failure'
+          description: Unauthorized
+        '409':
+          content:
+            application/vnd.api+json:
+              example:
+                errors:
+                  - status: '409'
+                    code: Conflict
+                    title: The state of the resource does not permit this operation.
+              schema:
+                $ref: '#/components/schemas/Failure'
+          description: Conflict
+        '415':
+          content:
+            application/vnd.api+json:
+              example:
+                errors:
+                  - status: '415'
+                    code: UnsupportedMediaType
+                    title:
+                      The provided media type is not supported. Update the Content-Type
+                      header to application/vnd.api+json and try again.
+              schema:
+                $ref: '#/components/schemas/Failure'
+          description: Unsupported Media Type
+      security:
+        - OAuth2:
+            - copy-destinations.*
+            - copy-destinations.write
+      tags:
+        - copy-data
+  /copy-destinations/{id}:
+    delete:
+      description: |
+        Delete a `copy-destination`.
+        **Preview:** This is a preview API and is subject to change.
+      operationId: deleteCopyDestination
+      parameters:
+        - description: The `copy-destination` ID.
+          explode: false
+          in: path
+          name: id
+          required: true
+          schema:
+            $ref: '#/components/schemas/Uuid'
+          style: simple
+      responses:
+        '204':
+          description: No Content
+        '401':
+          content:
+            application/vnd.api+json:
+              example:
+                errors:
+                  - status: '401'
+                    code: Unauthorized
+                    title: Invalid or missing credentials.
+              schema:
+                $ref: '#/components/schemas/Failure'
+          description: Unauthorized
+        '404':
+          content:
+            application/vnd.api+json:
+              example:
+                errors:
+                  - status: '404'
+                    code: NotFound
+                    title: The requested resource was not found.
+              schema:
+                $ref: '#/components/schemas/Failure'
+          description: Not Found
+        '415':
+          content:
+            application/vnd.api+json:
+              example:
+                errors:
+                  - status: '415'
+                    code: UnsupportedMediaType
+                    title:
+                      The provided media type is not supported. Update the Content-Type
+                      header to application/vnd.api+json and try again.
+              schema:
+                $ref: '#/components/schemas/Failure'
+          description: Unsupported Media Type
+      security:
+        - OAuth2:
+            - copy-destinations.*
+            - copy-destinations.write
+      tags:
+        - copy-data
+    get:
+      description: |
+        Get a `copy-destination` by ID.
+        **Preview:** This is a preview API and is subject to change.
+      operationId: getCopyDestination
+      parameters:
+        - description: The `copy-destination` ID.
+          explode: false
+          in: path
+          name: id
+          required: true
+          schema:
+            $ref: '#/components/schemas/Uuid'
+          style: simple
+      responses:
+        '200':
+          content:
+            application/vnd.api+json:
+              schema:
+                $ref: '#/components/schemas/CopyDestination'
+          description: OK
+        '401':
+          content:
+            application/vnd.api+json:
+              example:
+                errors:
+                  - status: '401'
+                    code: Unauthorized
+                    title: Invalid or missing credentials.
+              schema:
+                $ref: '#/components/schemas/Failure'
+          description: Unauthorized
+        '404':
+          content:
+            application/vnd.api+json:
+              example:
+                errors:
+                  - status: '404'
+                    code: NotFound
+                    title: The requested resource was not found.
+              schema:
+                $ref: '#/components/schemas/Failure'
+          description: Not Found
+        '415':
+          content:
+            application/vnd.api+json:
+              example:
+                errors:
+                  - status: '415'
+                    code: UnsupportedMediaType
+                    title:
+                      The provided media type is not supported. Update the Content-Type
+                      header to application/vnd.api+json and try again.
+              schema:
+                $ref: '#/components/schemas/Failure'
+          description: Unsupported Media Type
+      security:
+        - OAuth2:
+            - copy-destinations.*
+            - copy-destinations.read
+      tags:
+        - copy-data
+    patch:
+      description: |
+        Update a `copy-destination`. The host URL and client ID can't be changed.
+        **Preview:** This is a preview API and is subject to change.
+      operationId: updateCopyDestination
+      parameters:
+        - description: The `copy-destination` ID.
+          explode: false
+          in: path
+          name: id
+          required: true
+          schema:
+            $ref: '#/components/schemas/Uuid'
+          style: simple
+      requestBody:
+        content:
+          application/vnd.api+json:
+            schema:
+              $ref: '#/components/schemas/UpdateCopyDestinationRequest'
+        required: true
+      responses:
+        '200':
+          content:
+            application/vnd.api+json:
+              schema:
+                $ref: '#/components/schemas/CopyDestination'
+          description: OK
+        '400':
+          content:
+            application/vnd.api+json:
+              example:
+                errors:
+                  - status: '400'
+                    code: BadRequest
+                    title: Invalid, missing, or out-of-range request parameters.
+              schema:
+                $ref: '#/components/schemas/Failure'
+          description: Bad Request
+        '401':
+          content:
+            application/vnd.api+json:
+              example:
+                errors:
+                  - status: '401'
+                    code: Unauthorized
+                    title: Invalid or missing credentials.
+              schema:
+                $ref: '#/components/schemas/Failure'
+          description: Unauthorized
+        '404':
+          content:
+            application/vnd.api+json:
+              example:
+                errors:
+                  - status: '404'
+                    code: NotFound
+                    title: The requested resource was not found.
+              schema:
+                $ref: '#/components/schemas/Failure'
+          description: Not Found
+        '415':
+          content:
+            application/vnd.api+json:
+              example:
+                errors:
+                  - status: '415'
+                    code: UnsupportedMediaType
+                    title:
+                      The provided media type is not supported. Update the Content-Type
+                      header to application/vnd.api+json and try again.
+              schema:
+                $ref: '#/components/schemas/Failure'
+          description: Unsupported Media Type
+      security:
+        - OAuth2:
+            - copy-destinations.*
+            - copy-destinations.write
+      tags:
+        - copy-data
+  /copy-destination-jobs:
+    get:
+      description: |
+        Get `copy-destination-jobs`.
+        **Preview:** This is a preview API and is subject to change.
+      operationId: getCopyDestinationJobs
+      parameters:
+        - description: The cursor for the next page of items.
+          explode: true
+          in: query
+          name: page[cursor]
+          required: false
+          schema:
+            example: cHJkMDVFR2RLag==
+            type: string
+          style: form
+        - description: The number of items to return.
+          explode: true
+          in: query
+          name: page[size]
+          required: false
+          schema:
+            example: 10
+            format: int32
+            maximum: 200
+            minimum: 1
+            type: integer
+          style: form
+      responses:
+        '200':
+          content:
+            application/vnd.api+json:
+              schema:
+                $ref: '#/components/schemas/CopyDestinationJobList'
+          description: OK
+        '400':
+          content:
+            application/vnd.api+json:
+              example:
+                errors:
+                  - status: '400'
+                    code: BadRequest
+                    title: Invalid, missing, or out-of-range request parameters.
+              schema:
+                $ref: '#/components/schemas/Failure'
+          description: Bad Request
+        '401':
+          content:
+            application/vnd.api+json:
+              example:
+                errors:
+                  - status: '401'
+                    code: Unauthorized
+                    title: Invalid or missing credentials.
+              schema:
+                $ref: '#/components/schemas/Failure'
+          description: Unauthorized
+        '415':
+          content:
+            application/vnd.api+json:
+              example:
+                errors:
+                  - status: '415'
+                    code: UnsupportedMediaType
+                    title:
+                      The provided media type is not supported. Update the Content-Type
+                      header to application/vnd.api+json and try again.
+              schema:
+                $ref: '#/components/schemas/Failure'
+          description: Unsupported Media Type
+      security:
+        - OAuth2:
+            - copy-destination-jobs.*
+            - copy-destination-jobs.read
+      tags:
+        - copy-data
+    post:
+      description: |
+        Create a `copy-destination-job` to track an incoming copy into this account. The request is idempotent on `sourceJobId`: if a job already exists for that `sourceJobId` in this account, the existing job is returned unchanged with `202 Accepted`, even if its `job` differs or it has already succeeded or failed. Poll the returned `copy-destination-job`, whose `self` link is also returned in the `content-location` header, until its status is `succeeded` or `failed`. `GET /copy-destination-jobs/{id}` accepts `copy-destination-jobs.write` as well as `copy-destination-jobs.read`.
+        **Preview:** This is a preview API and is subject to change.
+      operationId: createCopyDestinationJob
+      requestBody:
+        content:
+          application/vnd.api+json:
+            schema:
+              $ref: '#/components/schemas/CreateCopyDestinationJobRequest'
+        required: true
+      responses:
+        '202':
+          content:
+            application/vnd.api+json:
+              schema:
+                $ref: '#/components/schemas/CopyDestinationJob'
+          description: Accepted
+          headers:
+            content-location:
+              $ref: '#/components/headers/ContentLocation'
+        '400':
+          content:
+            application/vnd.api+json:
+              example:
+                errors:
+                  - status: '400'
+                    code: BadRequest
+                    title: Invalid, missing, or out-of-range request parameters.
+              schema:
+                $ref: '#/components/schemas/Failure'
+          description: Bad Request
+        '401':
+          content:
+            application/vnd.api+json:
+              example:
+                errors:
+                  - status: '401'
+                    code: Unauthorized
+                    title: Invalid or missing credentials.
+              schema:
+                $ref: '#/components/schemas/Failure'
+          description: Unauthorized
+        '415':
+          content:
+            application/vnd.api+json:
+              example:
+                errors:
+                  - status: '415'
+                    code: UnsupportedMediaType
+                    title:
+                      The provided media type is not supported. Update the Content-Type
+                      header to application/vnd.api+json and try again.
+              schema:
+                $ref: '#/components/schemas/Failure'
+          description: Unsupported Media Type
+      security:
+        - OAuth2:
+            - copy-destination-jobs.*
+            - copy-destination-jobs.write
+      tags:
+        - copy-data
+  /copy-destination-jobs/{id}:
+    get:
+      description: |
+        Get a `copy-destination-job` by ID. `errors` is present when the job has failed.
+        **Preview:** This is a preview API and is subject to change.
+      operationId: getCopyDestinationJob
+      parameters:
+        - description: The `copy-destination-job` ID.
+          explode: false
+          in: path
+          name: id
+          required: true
+          schema:
+            $ref: '#/components/schemas/Uuid'
+          style: simple
+      responses:
+        '200':
+          content:
+            application/vnd.api+json:
+              schema:
+                $ref: '#/components/schemas/CopyDestinationJob'
+          description: OK
+        '401':
+          content:
+            application/vnd.api+json:
+              example:
+                errors:
+                  - status: '401'
+                    code: Unauthorized
+                    title: Invalid or missing credentials.
+              schema:
+                $ref: '#/components/schemas/Failure'
+          description: Unauthorized
+        '404':
+          content:
+            application/vnd.api+json:
+              example:
+                errors:
+                  - status: '404'
+                    code: NotFound
+                    title: The requested resource was not found.
+              schema:
+                $ref: '#/components/schemas/Failure'
+          description: Not Found
+        '415':
+          content:
+            application/vnd.api+json:
+              example:
+                errors:
+                  - status: '415'
+                    code: UnsupportedMediaType
+                    title:
+                      The provided media type is not supported. Update the Content-Type
+                      header to application/vnd.api+json and try again.
+              schema:
+                $ref: '#/components/schemas/Failure'
+          description: Unsupported Media Type
+      security:
+        - OAuth2:
+            - copy-destination-jobs.*
+            - copy-destination-jobs.read
+            - copy-destination-jobs.write
+      tags:
+        - copy-data
+    patch:
+      description: |
+        Update a `copy-destination-job`. Set `stage` to `uploaded` once every file is uploaded to start the import. Only a job in the `receiving` stage can be moved to `uploaded`, and every file the job expects must be uploaded; otherwise the request fails with a `FailedPrecondition` error that describes why. If a retry fails because of the job's stage, the earlier request may have succeeded, so get the job and check its `stage`. A 503 means the import couldn't be started yet; retry the request.
+        **Preview:** This is a preview API and is subject to change.
+      operationId: updateCopyDestinationJob
+      parameters:
+        - description: The `copy-destination-job` ID.
+          explode: false
+          in: path
+          name: id
+          required: true
+          schema:
+            $ref: '#/components/schemas/Uuid'
+          style: simple
+      requestBody:
+        content:
+          application/vnd.api+json:
+            schema:
+              $ref: '#/components/schemas/UpdateCopyDestinationJobRequest'
+        required: true
+      responses:
+        '200':
+          content:
+            application/vnd.api+json:
+              schema:
+                $ref: '#/components/schemas/CopyDestinationJob'
+          description: OK
+        '400':
+          content:
+            application/vnd.api+json:
+              example:
+                errors:
+                  - status: '400'
+                    code: BadRequest
+                    title: Invalid, missing, or out-of-range request parameters.
+              schema:
+                $ref: '#/components/schemas/Failure'
+          description: Bad Request
+        '401':
+          content:
+            application/vnd.api+json:
+              example:
+                errors:
+                  - status: '401'
+                    code: Unauthorized
+                    title: Invalid or missing credentials.
+              schema:
+                $ref: '#/components/schemas/Failure'
+          description: Unauthorized
+        '404':
+          content:
+            application/vnd.api+json:
+              example:
+                errors:
+                  - status: '404'
+                    code: NotFound
+                    title: The requested resource was not found.
+              schema:
+                $ref: '#/components/schemas/Failure'
+          description: Not Found
+        '415':
+          content:
+            application/vnd.api+json:
+              example:
+                errors:
+                  - status: '415'
+                    code: UnsupportedMediaType
+                    title:
+                      The provided media type is not supported. Update the Content-Type
+                      header to application/vnd.api+json and try again.
+              schema:
+                $ref: '#/components/schemas/Failure'
+          description: Unsupported Media Type
+        '503':
+          content:
+            application/vnd.api+json:
+              example:
+                errors:
+                  - status: '503'
+                    code: ServiceUnavailable
+                    title: The service is temporarily unavailable. Try again later.
+              schema:
+                $ref: '#/components/schemas/Failure'
+          description: ServiceUnavailable
+      security:
+        - OAuth2:
+            - copy-destination-jobs.*
+            - copy-destination-jobs.write
+      tags:
+        - copy-data
+  /copy-destination-jobs/{id}/upload-urls:
+    post:
+      description: |
+        Create upload URLs for files of a `copy-destination-job`. Returns one `presigned-url` per requested file, in request order. Upload each file with an HTTP PUT to its `uri` before `expiresAt`, sending every header in `headers`. Request new URLs if one expires before its upload finishes. Only a job in the `receiving` stage accepts uploads; otherwise the request fails with a `FailedPrecondition` error. Retry a 503.
+        **Preview:** This is a preview API and is subject to change.
+      operationId: createCopyDestinationJobUploadUrls
+      parameters:
+        - description: The `copy-destination-job` ID.
+          explode: false
+          in: path
+          name: id
+          required: true
+          schema:
+            $ref: '#/components/schemas/Uuid'
+          style: simple
+      requestBody:
+        content:
+          application/vnd.api+json:
+            schema:
+              $ref: '#/components/schemas/CreateCopyDestinationJobUploadUrlsRequest'
+        required: true
+      responses:
+        '201':
+          content:
+            application/vnd.api+json:
+              schema:
+                $ref: '#/components/schemas/CopyPresignedUrlList'
+          description: Created
+          headers:
+            location:
+              $ref: '#/components/headers/Location'
+        '400':
+          content:
+            application/vnd.api+json:
+              example:
+                errors:
+                  - status: '400'
+                    code: BadRequest
+                    title: Invalid, missing, or out-of-range request parameters.
+              schema:
+                $ref: '#/components/schemas/Failure'
+          description: Bad Request
+        '401':
+          content:
+            application/vnd.api+json:
+              example:
+                errors:
+                  - status: '401'
+                    code: Unauthorized
+                    title: Invalid or missing credentials.
+              schema:
+                $ref: '#/components/schemas/Failure'
+          description: Unauthorized
+        '404':
+          content:
+            application/vnd.api+json:
+              example:
+                errors:
+                  - status: '404'
+                    code: NotFound
+                    title: The requested resource was not found.
+              schema:
+                $ref: '#/components/schemas/Failure'
+          description: Not Found
+        '415':
+          content:
+            application/vnd.api+json:
+              example:
+                errors:
+                  - status: '415'
+                    code: UnsupportedMediaType
+                    title:
+                      The provided media type is not supported. Update the Content-Type
+                      header to application/vnd.api+json and try again.
+              schema:
+                $ref: '#/components/schemas/Failure'
+          description: Unsupported Media Type
+        '503':
+          content:
+            application/vnd.api+json:
+              example:
+                errors:
+                  - status: '503'
+                    code: ServiceUnavailable
+                    title: The service is temporarily unavailable. Try again later.
+              schema:
+                $ref: '#/components/schemas/Failure'
+          description: ServiceUnavailable
+      security:
+        - OAuth2:
+            - copy-destination-jobs.*
+            - copy-destination-jobs.write
+      tags:
+        - copy-data
+  /copy-source-jobs:
+    get:
+      description: |
+        Get `copy-source-jobs`.
+        **Preview:** This is a preview API and is subject to change.
+      operationId: getCopySourceJobs
+      parameters:
+        - description: The cursor for the next page of items.
+          explode: true
+          in: query
+          name: page[cursor]
+          required: false
+          schema:
+            example: cHJkMDVFR2RLag==
+            type: string
+          style: form
+        - description: The number of items to return.
+          explode: true
+          in: query
+          name: page[size]
+          required: false
+          schema:
+            example: 10
+            format: int32
+            maximum: 200
+            minimum: 1
+            type: integer
+          style: form
+      responses:
+        '200':
+          content:
+            application/vnd.api+json:
+              schema:
+                $ref: '#/components/schemas/CopySourceJobList'
+          description: OK
+        '400':
+          content:
+            application/vnd.api+json:
+              example:
+                errors:
+                  - status: '400'
+                    code: BadRequest
+                    title: Invalid, missing, or out-of-range request parameters.
+              schema:
+                $ref: '#/components/schemas/Failure'
+          description: Bad Request
+        '401':
+          content:
+            application/vnd.api+json:
+              example:
+                errors:
+                  - status: '401'
+                    code: Unauthorized
+                    title: Invalid or missing credentials.
+              schema:
+                $ref: '#/components/schemas/Failure'
+          description: Unauthorized
+        '415':
+          content:
+            application/vnd.api+json:
+              example:
+                errors:
+                  - status: '415'
+                    code: UnsupportedMediaType
+                    title:
+                      The provided media type is not supported. Update the Content-Type
+                      header to application/vnd.api+json and try again.
+              schema:
+                $ref: '#/components/schemas/Failure'
+          description: Unsupported Media Type
+      security:
+        - OAuth2:
+            - copy-source-jobs.*
+            - copy-source-jobs.read
+      tags:
+        - copy-data
+    post:
+      description: |
+        Create a `copy-source-job` that copies data from this account to one of its `copy-destination`s. The job runs asynchronously. Poll the returned `copy-source-job`, whose `self` link is also returned in the `content-location` header, until its status is `succeeded` or `failed`. The copied data is created in the destination's account. Polling requires the `copy-source-jobs.read` or `copy-source-jobs.*` scope.
+        A `scene` job requires `sceneId` and `copyDestinationId`. The scene isn't checked before the job is created, so a job for a scene that doesn't exist fails. A `copyDestinationId` that isn't one of this account's `copy-destination`s returns a 404.
+        A 503 means the job was created but couldn't be started. The job is listed with a `failed` status, and retrying creates a new job.
+        **Preview:** This is a preview API and is subject to change.
+      operationId: createCopySourceJob
+      requestBody:
+        content:
+          application/vnd.api+json:
+            schema:
+              $ref: '#/components/schemas/CreateCopySourceJobRequest'
+        required: true
+      responses:
+        '202':
+          content:
+            application/vnd.api+json:
+              schema:
+                $ref: '#/components/schemas/CopySourceJob'
+          description: Accepted
+          headers:
+            content-location:
+              $ref: '#/components/headers/ContentLocation'
+        '400':
+          content:
+            application/vnd.api+json:
+              example:
+                errors:
+                  - status: '400'
+                    code: BadRequest
+                    title: Invalid, missing, or out-of-range request parameters.
+              schema:
+                $ref: '#/components/schemas/Failure'
+          description: Bad Request
+        '401':
+          content:
+            application/vnd.api+json:
+              example:
+                errors:
+                  - status: '401'
+                    code: Unauthorized
+                    title: Invalid or missing credentials.
+              schema:
+                $ref: '#/components/schemas/Failure'
+          description: Unauthorized
+        '404':
+          content:
+            application/vnd.api+json:
+              example:
+                errors:
+                  - status: '404'
+                    code: NotFound
+                    title: The requested resource was not found.
+              schema:
+                $ref: '#/components/schemas/Failure'
+          description: Not Found
+        '415':
+          content:
+            application/vnd.api+json:
+              example:
+                errors:
+                  - status: '415'
+                    code: UnsupportedMediaType
+                    title:
+                      The provided media type is not supported. Update the Content-Type
+                      header to application/vnd.api+json and try again.
+              schema:
+                $ref: '#/components/schemas/Failure'
+          description: Unsupported Media Type
+      security:
+        - OAuth2:
+            - copy-source-jobs.*
+            - copy-source-jobs.write
+      tags:
+        - copy-data
+  /copy-source-jobs/{id}:
+    get:
+      description: |
+        Get a `copy-source-job` by ID. `result` is present when the job has succeeded, and `errors` when it has failed.
+        **Preview:** This is a preview API and is subject to change.
+      operationId: getCopySourceJob
+      parameters:
+        - description: The `copy-source-job` ID.
+          explode: false
+          in: path
+          name: id
+          required: true
+          schema:
+            $ref: '#/components/schemas/Uuid'
+          style: simple
+      responses:
+        '200':
+          content:
+            application/vnd.api+json:
+              schema:
+                $ref: '#/components/schemas/CopySourceJob'
+          description: OK
+        '401':
+          content:
+            application/vnd.api+json:
+              example:
+                errors:
+                  - status: '401'
+                    code: Unauthorized
+                    title: Invalid or missing credentials.
+              schema:
+                $ref: '#/components/schemas/Failure'
+          description: Unauthorized
+        '404':
+          content:
+            application/vnd.api+json:
+              example:
+                errors:
+                  - status: '404'
+                    code: NotFound
+                    title: The requested resource was not found.
+              schema:
+                $ref: '#/components/schemas/Failure'
+          description: Not Found
+        '415':
+          content:
+            application/vnd.api+json:
+              example:
+                errors:
+                  - status: '415'
+                    code: UnsupportedMediaType
+                    title:
+                      The provided media type is not supported. Update the Content-Type
+                      header to application/vnd.api+json and try again.
+              schema:
+                $ref: '#/components/schemas/Failure'
+          description: Unsupported Media Type
+      security:
+        - OAuth2:
+            - copy-source-jobs.*
+            - copy-source-jobs.read
+      tags:
+        - copy-data
   /files:
     get:
       description: Get `files`.
@@ -3986,14 +4942,13 @@ paths:
         - description:
             Comma-separated list of fields to return in response. An empty
             value returns no fields. Due to its potential size, metadata is only returned
-            if explicitly requested.
+            if explicitly requested. See [Sparse fieldsets](https://developer.vertex3d.com/docs/guides/api-conventions#sparse-fieldsets).
           explode: true
           in: query
           name: fields[part-revision]
           required: false
           schema:
             example: created,suppliedId,metadata
-            maxLength: 32
             type: string
           style: form
       requestBody:
@@ -4088,14 +5043,13 @@ paths:
         - description:
             Comma-separated list of fields to return in response. An empty
             value returns no fields. Due to its potential size, metadata is only returned
-            if explicitly requested.
+            if explicitly requested. See [Sparse fieldsets](https://developer.vertex3d.com/docs/guides/api-conventions#sparse-fieldsets).
           explode: true
           in: query
           name: fields[part-revision]
           required: false
           schema:
             example: created,suppliedId,metadata
-            maxLength: 32
             type: string
           style: form
       requestBody:
@@ -4531,14 +5485,13 @@ paths:
         - description:
             Comma-separated list of fields to return in response. An empty
             value returns no fields. Due to its potential size, metadata is only returned
-            if explicitly requested.
+            if explicitly requested. See [Sparse fieldsets](https://developer.vertex3d.com/docs/guides/api-conventions#sparse-fieldsets).
           explode: true
           in: query
           name: fields[part-revision]
           required: false
           schema:
             example: created,suppliedId,metadata
-            maxLength: 32
             type: string
           style: form
       responses:
@@ -7227,7 +8180,7 @@ paths:
         - description:
             Comma-separated list of fields to return in response. An empty
             value returns no fields. `boundingBox`, `worldTransform` and `metadata`
-            are only returned if explicitly requested.
+            are only returned if explicitly requested. See [Sparse fieldsets](https://developer.vertex3d.com/docs/guides/api-conventions#sparse-fieldsets).
           explode: true
           in: query
           name: fields[scene-item]
@@ -8053,7 +9006,7 @@ paths:
         - description:
             Comma-separated list of fields to return in response. An empty
             value returns no fields. `boundingBox`, `worldTransform` and `metadata`
-            are only returned if explicitly requested.
+            are only returned if explicitly requested. See [Sparse fieldsets](https://developer.vertex3d.com/docs/guides/api-conventions#sparse-fieldsets).
           explode: true
           in: query
           name: fields[scene-item]
@@ -8339,6 +9292,7 @@ paths:
         - description:
             Comma-separated list of fields to return in response. An empty
             value returns no fields. `metadata` is only returned if explicitly requested.
+            See [Sparse fieldsets](https://developer.vertex3d.com/docs/guides/api-conventions#sparse-fieldsets).
           explode: true
           in: query
           name: fields[scene]
@@ -8561,7 +9515,7 @@ paths:
         - description:
             Comma-separated list of fields to return in response. An empty
             value returns no fields. `sceneItemCount` and `metadata` are only returned
-            if explicitly requested.
+            if explicitly requested. See [Sparse fieldsets](https://developer.vertex3d.com/docs/guides/api-conventions#sparse-fieldsets).
           explode: true
           in: query
           name: fields[scene]
@@ -8894,6 +9848,7 @@ paths:
         - description:
             Comma-separated list of fields to return in response. An empty
             value returns no fields. `thumbnails` is only returned if explicitly requested.
+            See [Sparse fieldsets](https://developer.vertex3d.com/docs/guides/api-conventions#sparse-fieldsets).
           explode: true
           in: query
           name: fields[scene-view-state]
@@ -9104,6 +10059,7 @@ paths:
         - description:
             Comma-separated list of fields to return in response. An empty
             value returns no fields. `thumbnails` is only returned if explicitly requested.
+            See [Sparse fieldsets](https://developer.vertex3d.com/docs/guides/api-conventions#sparse-fieldsets).
           explode: true
           in: query
           name: fields[scene-view-state]
@@ -9262,6 +10218,17 @@ paths:
           headers:
             location:
               $ref: '#/components/headers/Location'
+        '400':
+          content:
+            application/vnd.api+json:
+              example:
+                errors:
+                  - status: '400'
+                    code: BadRequest
+                    title: Invalid, missing, or out-of-range request parameters.
+              schema:
+                $ref: '#/components/schemas/Failure'
+          description: Bad Request
         '401':
           content:
             application/vnd.api+json:
@@ -9273,6 +10240,17 @@ paths:
               schema:
                 $ref: '#/components/schemas/Failure'
           description: Unauthorized
+        '403':
+          content:
+            application/vnd.api+json:
+              example:
+                errors:
+                  - status: '403'
+                    code: Forbidden
+                    title: Request has insufficient permissions.
+              schema:
+                $ref: '#/components/schemas/Failure'
+          description: Forbidden
         '404':
           content:
             application/vnd.api+json:
@@ -12003,6 +12981,33 @@ components:
         example: thread
         type: string
       style: form
+    CopyDestinationId:
+      description: The `copy-destination` ID.
+      explode: false
+      in: path
+      name: id
+      required: true
+      schema:
+        $ref: '#/components/schemas/Uuid'
+      style: simple
+    CopyDestinationJobId:
+      description: The `copy-destination-job` ID.
+      explode: false
+      in: path
+      name: id
+      required: true
+      schema:
+        $ref: '#/components/schemas/Uuid'
+      style: simple
+    CopySourceJobId:
+      description: The `copy-source-job` ID.
+      explode: false
+      in: path
+      name: id
+      required: true
+      schema:
+        $ref: '#/components/schemas/Uuid'
+      style: simple
     ExportId:
       description: The `export` ID.
       explode: false
@@ -12214,14 +13219,13 @@ components:
       description:
         Comma-separated list of fields to return in response. An empty
         value returns no fields. Due to its potential size, metadata is only returned
-        if explicitly requested.
+        if explicitly requested. See [Sparse fieldsets](https://developer.vertex3d.com/docs/guides/api-conventions#sparse-fieldsets).
       explode: true
       in: query
       name: fields[part-revision]
       required: false
       schema:
         example: created,suppliedId,metadata
-        maxLength: 32
         type: string
       style: form
     PartRenditionId:
@@ -12287,7 +13291,7 @@ components:
       description:
         Comma-separated list of fields to return in response. An empty
         value returns no fields. `sceneItemCount` and `metadata` are only returned
-        if explicitly requested.
+        if explicitly requested. See [Sparse fieldsets](https://developer.vertex3d.com/docs/guides/api-conventions#sparse-fieldsets).
       explode: true
       in: query
       name: fields[scene]
@@ -12300,6 +13304,7 @@ components:
       description:
         Comma-separated list of fields to return in response. An empty
         value returns no fields. `metadata` is only returned if explicitly requested.
+        See [Sparse fieldsets](https://developer.vertex3d.com/docs/guides/api-conventions#sparse-fieldsets).
       explode: true
       in: query
       name: fields[scene]
@@ -12355,6 +13360,7 @@ components:
       description:
         Comma-separated list of fields to return in response. An empty
         value returns no fields. `thumbnails` is only returned if explicitly requested.
+        See [Sparse fieldsets](https://developer.vertex3d.com/docs/guides/api-conventions#sparse-fieldsets).
       explode: true
       in: query
       name: fields[scene-view-state]
@@ -12376,7 +13382,7 @@ components:
       description:
         Comma-separated list of fields to return in response. An empty
         value returns no fields. `boundingBox`, `worldTransform` and `metadata` are
-        only returned if explicitly requested.
+        only returned if explicitly requested. See [Sparse fieldsets](https://developer.vertex3d.com/docs/guides/api-conventions#sparse-fieldsets).
       explode: true
       in: query
       name: fields[scene-item]
@@ -12887,6 +13893,17 @@ components:
           schema:
             $ref: '#/components/schemas/Failure'
       description: Unauthorized
+    Forbidden:
+      content:
+        application/vnd.api+json:
+          example:
+            errors:
+              - status: '403'
+                code: Forbidden
+                title: Request has insufficient permissions.
+          schema:
+            $ref: '#/components/schemas/Failure'
+      description: Forbidden
     NotFound:
       content:
         application/vnd.api+json:
@@ -12922,6 +13939,17 @@ components:
           schema:
             $ref: '#/components/schemas/Failure'
       description: Unsupported Media Type
+    ServiceUnavailable:
+      content:
+        application/vnd.api+json:
+          example:
+            errors:
+              - status: '503'
+                code: ServiceUnavailable
+                title: The service is temporarily unavailable. Try again later.
+          schema:
+            $ref: '#/components/schemas/Failure'
+      description: ServiceUnavailable
     GatewayTimeout:
       content:
         application/vnd.api+json:
@@ -13262,6 +14290,150 @@ components:
       required:
         - data
         - links
+      type: object
+    CopyDestinationList:
+      additionalProperties: false
+      properties:
+        data:
+          items:
+            $ref: '#/components/schemas/CopyDestinationData'
+          type: array
+        links:
+          additionalProperties:
+            $ref: '#/components/schemas/Link'
+          type: object
+      required:
+        - data
+        - links
+      type: object
+    CreateCopyDestinationRequest:
+      additionalProperties: false
+      properties:
+        data:
+          $ref: '#/components/schemas/CreateCopyDestinationRequest_data'
+      required:
+        - data
+      type: object
+    CopyDestination:
+      additionalProperties: false
+      properties:
+        data:
+          $ref: '#/components/schemas/CopyDestinationData'
+        links:
+          additionalProperties:
+            $ref: '#/components/schemas/Link'
+          type: object
+      required:
+        - data
+      type: object
+    UpdateCopyDestinationRequest:
+      additionalProperties: false
+      properties:
+        data:
+          $ref: '#/components/schemas/UpdateCopyDestinationRequest_data'
+      required:
+        - data
+      type: object
+    CopyDestinationJobList:
+      additionalProperties: false
+      properties:
+        data:
+          items:
+            $ref: '#/components/schemas/CopyDestinationJobData'
+          type: array
+        links:
+          additionalProperties:
+            $ref: '#/components/schemas/Link'
+          type: object
+      required:
+        - data
+        - links
+      type: object
+    CreateCopyDestinationJobRequest:
+      additionalProperties: false
+      properties:
+        data:
+          $ref: '#/components/schemas/CreateCopyDestinationJobRequest_data'
+      required:
+        - data
+      type: object
+    CopyDestinationJob:
+      additionalProperties: false
+      properties:
+        data:
+          $ref: '#/components/schemas/CopyDestinationJobData'
+        links:
+          additionalProperties:
+            $ref: '#/components/schemas/Link'
+          type: object
+      required:
+        - data
+      type: object
+    UpdateCopyDestinationJobRequest:
+      additionalProperties: false
+      properties:
+        data:
+          $ref: '#/components/schemas/UpdateCopyDestinationJobRequest_data'
+      required:
+        - data
+      type: object
+    CreateCopyDestinationJobUploadUrlsRequest:
+      additionalProperties: false
+      properties:
+        data:
+          $ref: '#/components/schemas/CreateCopyDestinationJobUploadUrlsRequest_data'
+      required:
+        - data
+      type: object
+    CopyPresignedUrlList:
+      additionalProperties: false
+      properties:
+        data:
+          items:
+            $ref: '#/components/schemas/CopyPresignedUrlData'
+          maxItems: 1000
+          type: array
+        links:
+          additionalProperties:
+            $ref: '#/components/schemas/Link'
+          type: object
+      required:
+        - data
+      type: object
+    CopySourceJobList:
+      additionalProperties: false
+      properties:
+        data:
+          items:
+            $ref: '#/components/schemas/CopySourceJobData'
+          type: array
+        links:
+          additionalProperties:
+            $ref: '#/components/schemas/Link'
+          type: object
+      required:
+        - data
+        - links
+      type: object
+    CreateCopySourceJobRequest:
+      additionalProperties: false
+      properties:
+        data:
+          $ref: '#/components/schemas/CreateCopySourceJobRequest_data'
+      required:
+        - data
+      type: object
+    CopySourceJob:
+      additionalProperties: false
+      properties:
+        data:
+          $ref: '#/components/schemas/CopySourceJobData'
+        links:
+          additionalProperties:
+            $ref: '#/components/schemas/Link'
+          type: object
+      required:
+        - data
       type: object
     FilterExpressionOrLiteral:
       oneOf:
@@ -15154,6 +16326,137 @@ components:
         - attributes
         - id
         - relationships
+        - type
+      type: object
+    CopyDestinationData:
+      additionalProperties: false
+      properties:
+        id:
+          description: ID of the resource.
+          example: f79d4760-0b71-44e4-ad0b-22743fdd4ca3
+          format: uuid
+          maxLength: 36
+          type: string
+        type:
+          enum:
+            - copy-destination
+          type: string
+        attributes:
+          $ref: '#/components/schemas/CopyDestinationData_attributes'
+      required:
+        - attributes
+        - id
+        - type
+      type: object
+    CopyDestinationJobData:
+      additionalProperties: false
+      properties:
+        id:
+          description: ID of the resource.
+          example: f79d4760-0b71-44e4-ad0b-22743fdd4ca3
+          format: uuid
+          maxLength: 36
+          type: string
+        type:
+          enum:
+            - copy-destination-job
+          type: string
+        attributes:
+          $ref: '#/components/schemas/CopyDestinationJobData_attributes'
+        links:
+          additionalProperties:
+            $ref: '#/components/schemas/Link'
+          type: object
+      required:
+        - attributes
+        - id
+        - links
+        - type
+      type: object
+    CreateSceneCopyDestinationJob:
+      additionalProperties: false
+      description: Parameters for creating a `scene` `copy-destination-job`.
+      properties:
+        type:
+          enum:
+            - scene
+          type: string
+      required:
+        - type
+      type: object
+    CopyPresignedUrlData:
+      additionalProperties: false
+      properties:
+        type:
+          example: presigned-url
+          type: string
+        id:
+          description: ID of the resource.
+          example: f79d4760-0b71-44e4-ad0b-22743fdd4ca3
+          format: uuid
+          maxLength: 36
+          type: string
+        attributes:
+          $ref: '#/components/schemas/CopyPresignedUrlData_attributes'
+        links:
+          additionalProperties:
+            $ref: '#/components/schemas/Link'
+          type: object
+      required:
+        - attributes
+        - id
+        - type
+      type: object
+    CopySourceJobData:
+      additionalProperties: false
+      properties:
+        id:
+          description: ID of the resource.
+          example: f79d4760-0b71-44e4-ad0b-22743fdd4ca3
+          format: uuid
+          maxLength: 36
+          type: string
+        type:
+          enum:
+            - copy-source-job
+          type: string
+        attributes:
+          $ref: '#/components/schemas/CopySourceJobData_attributes'
+        links:
+          additionalProperties:
+            $ref: '#/components/schemas/Link'
+          type: object
+      required:
+        - attributes
+        - id
+        - links
+        - type
+      type: object
+    SceneCopySourceJob:
+      additionalProperties: false
+      description:
+        Copy a `scene` to a `copy-destination`. `sceneId` is the scene
+        to copy, and `copyDestinationId` is the `copy-destination` to copy it to.
+      properties:
+        type:
+          enum:
+            - scene
+          type: string
+        sceneId:
+          description: ID of the resource.
+          example: f79d4760-0b71-44e4-ad0b-22743fdd4ca3
+          format: uuid
+          maxLength: 36
+          type: string
+        copyDestinationId:
+          description: ID of the resource.
+          example: f79d4760-0b71-44e4-ad0b-22743fdd4ca3
+          format: uuid
+          maxLength: 36
+          type: string
+      required:
+        - copyDestinationId
+        - sceneId
         - type
       type: object
     FilterLiteral:
@@ -17181,6 +18484,44 @@ components:
       required:
         - data
       type: object
+    SceneCopyDestinationJob:
+      description:
+        Details for a `scene` `copy-destination-job`. `sceneId` is the
+        `scene` created in the destination, omitted until the scene is created.
+      properties:
+        type:
+          enum:
+            - scene
+          type: string
+        sceneId:
+          description: ID of the resource.
+          example: f79d4760-0b71-44e4-ad0b-22743fdd4ca3
+          format: uuid
+          maxLength: 36
+          type: string
+      required:
+        - type
+      type: object
+    SceneCopySourceJobResult:
+      additionalProperties: false
+      description:
+        The result of a `scene` job. `sceneId` is the scene created in
+        the destination account.
+      properties:
+        type:
+          enum:
+            - scene
+          type: string
+        sceneId:
+          description: ID of the resource.
+          example: f79d4760-0b71-44e4-ad0b-22743fdd4ca3
+          format: uuid
+          maxLength: 36
+          type: string
+      required:
+        - sceneId
+        - type
+      type: object
     ArchiveManifestEntry:
       additionalProperties: false
       description: Represents a file and directory within an archive.
@@ -19094,6 +20435,187 @@ components:
         - attributes
         - type
       type: object
+    CreateCopyDestinationRequest_data_attributes:
+      properties:
+        name:
+          description: Name of the copy destination.
+          example: Production
+          maxLength: 1024
+          minLength: 1
+          type: string
+        hostUrl:
+          description:
+            HTTPS origin of the destination platform, such as `https://platform.vertexvis.com`.
+            The host must be a domain name. A port, path, query, fragment, or user
+            info is rejected.
+          example: https://platform.vertexvis.com
+          maxLength: 1024
+          minLength: 1
+          type: string
+        clientId:
+          description:
+            Client ID of the OAuth2 application that the destination account
+            created for this account. A token is requested from the destination before
+            the copy destination is saved.
+          example: 08F675C4AACE8C0214362DB5EFD4FACAFA556D463ECA00877CB225157EF58BFA
+          maxLength: 1024
+          minLength: 1
+          type: string
+      required:
+        - clientId
+        - hostUrl
+        - name
+      type: object
+    CreateCopyDestinationRequest_data:
+      properties:
+        type:
+          enum:
+            - copy-destination
+          type: string
+        attributes:
+          $ref: '#/components/schemas/CreateCopyDestinationRequest_data_attributes'
+      required:
+        - attributes
+        - type
+      type: object
+    UpdateCopyDestinationRequest_data_attributes:
+      properties:
+        name:
+          description: Name of the copy destination.
+          example: Production
+          maxLength: 1024
+          minLength: 1
+          type: string
+      type: object
+    UpdateCopyDestinationRequest_data:
+      properties:
+        type:
+          enum:
+            - copy-destination
+          type: string
+        attributes:
+          $ref: '#/components/schemas/UpdateCopyDestinationRequest_data_attributes'
+      required:
+        - attributes
+        - type
+      type: object
+    CreateCopyDestinationJobRequest_data_attributes:
+      description:
+        '`sourceJobId` is the `copy-source-job` ID that created this destination
+        job. `job` describes what the job copies.'
+      properties:
+        sourceJobId:
+          description: ID of the resource.
+          example: f79d4760-0b71-44e4-ad0b-22743fdd4ca3
+          format: uuid
+          maxLength: 36
+          type: string
+        job:
+          description: What the job copies. `type` selects the kind of copy.
+          discriminator:
+            mapping:
+              scene: '#/components/schemas/CreateSceneCopyDestinationJob'
+            propertyName: type
+          oneOf:
+            - $ref: '#/components/schemas/CreateSceneCopyDestinationJob'
+      required:
+        - job
+        - sourceJobId
+      type: object
+    CreateCopyDestinationJobRequest_data:
+      properties:
+        type:
+          enum:
+            - copy-destination-job
+          type: string
+        attributes:
+          $ref: '#/components/schemas/CreateCopyDestinationJobRequest_data_attributes'
+      required:
+        - attributes
+        - type
+      type: object
+    UpdateCopyDestinationJobRequest_data_attributes:
+      properties:
+        stage:
+          description:
+            The stage to move the job to, once every file is uploaded.
+            The server makes every other stage change.
+          enum:
+            - uploaded
+          example: uploaded
+          type: string
+      type: object
+    UpdateCopyDestinationJobRequest_data:
+      properties:
+        type:
+          enum:
+            - copy-destination-job
+          type: string
+        attributes:
+          $ref: '#/components/schemas/UpdateCopyDestinationJobRequest_data_attributes'
+      required:
+        - attributes
+        - type
+      type: object
+    CreateCopyDestinationJobUploadUrlsRequest_data_attributes_files:
+      properties:
+        path:
+          example: scene/scene.pb
+          maxLength: 1024
+          minLength: 1
+          type: string
+      required:
+        - path
+      type: object
+    CreateCopyDestinationJobUploadUrlsRequest_data_attributes:
+      properties:
+        files:
+          description:
+            The files to upload, from 1 to 1000. Each `path` is relative
+            to the job, such as `scene/scene.pb`, and must be one the job accepts.
+          items:
+            $ref: '#/components/schemas/CreateCopyDestinationJobUploadUrlsRequest_data_attributes_files'
+          type: array
+      required:
+        - files
+      type: object
+    CreateCopyDestinationJobUploadUrlsRequest_data:
+      properties:
+        type:
+          enum:
+            - upload-url
+          type: string
+        attributes:
+          $ref: '#/components/schemas/CreateCopyDestinationJobUploadUrlsRequest_data_attributes'
+      required:
+        - attributes
+        - type
+      type: object
+    CreateCopySourceJobRequest_data_attributes:
+      properties:
+        job:
+          description: What the job copies. `type` selects the kind of copy.
+          discriminator:
+            mapping:
+              scene: '#/components/schemas/SceneCopySourceJob'
+            propertyName: type
+          oneOf:
+            - $ref: '#/components/schemas/SceneCopySourceJob'
+      required:
+        - job
+      type: object
+    CreateCopySourceJobRequest_data:
+      properties:
+        type:
+          enum:
+            - copy-source-job
+          type: string
+        attributes:
+          $ref: '#/components/schemas/CreateCopySourceJobRequest_data_attributes'
+      required:
+        - attributes
+        - type
+      type: object
     CreateFileRequest_data_attributes:
       properties:
         name:
@@ -20301,6 +21823,17 @@ components:
             for the view. The default creates a session for the scene-view
           example: true
           type: boolean
+        scopes:
+          description:
+            An optional list of scopes to grant to the `stream-key`. Each
+            scope must be granted to the caller, either directly or through its resource
+            wildcard (for example, `property-key-policy.*` grants `property-key-policy.read`).
+            If omitted or empty, the `stream-key` inherits the caller's scopes.
+          example:
+            - property-key-policy.read
+          items:
+            $ref: '#/components/schemas/NonEmptyString'
+          type: array
       type: object
     CreateStreamKeyRequest_data:
       properties:
@@ -20893,6 +22426,157 @@ components:
       required:
         - collaborationContext
         - user
+      type: object
+    CopyDestinationData_attributes:
+      properties:
+        name:
+          description: Name of the copy destination.
+          example: Production
+          type: string
+        hostUrl:
+          description: HTTPS origin of the destination platform.
+          example: https://platform.vertexvis.com
+          type: string
+        clientId:
+          description:
+            Client ID of the OAuth2 application that the destination account
+            created for this account.
+          example: 08F675C4AACE8C0214362DB5EFD4FACAFA556D463ECA00877CB225157EF58BFA
+          type: string
+        createdAt:
+          example: 2020-01-01T12:00:00Z
+          format: date-time
+          type: string
+      required:
+        - clientId
+        - createdAt
+        - hostUrl
+        - name
+      type: object
+    CopyDestinationJobData_attributes:
+      description: |
+        The job's `status`, `stage`, `sourceJobId` (the `copy-source-job` ID that created this destination job), and timestamps. `stage` is where the job is in the copy: `receiving` until the source has uploaded every file, `uploaded` once the source says it has, then `importing`. A failed job keeps the stage it failed in. `completedAt` is omitted until the job has succeeded or failed. `errors` is present only when the job has failed.
+      properties:
+        status:
+          enum:
+            - queued
+            - running
+            - succeeded
+            - failed
+          example: running
+          type: string
+        stage:
+          enum:
+            - receiving
+            - uploaded
+            - importing
+          example: receiving
+          type: string
+        sourceJobId:
+          description: ID of the resource.
+          example: f79d4760-0b71-44e4-ad0b-22743fdd4ca3
+          format: uuid
+          maxLength: 36
+          type: string
+        job:
+          description: What the job copies.
+          discriminator:
+            mapping:
+              scene: '#/components/schemas/SceneCopyDestinationJob'
+            propertyName: type
+          oneOf:
+            - $ref: '#/components/schemas/SceneCopyDestinationJob'
+        createdAt:
+          example: 2020-01-01T12:00:00Z
+          format: date-time
+          type: string
+        completedAt:
+          example: 2020-01-01T12:00:00Z
+          format: date-time
+          type: string
+        errors:
+          items:
+            $ref: '#/components/schemas/ApiError'
+          maxItems: 20
+          type: array
+          uniqueItems: true
+      required:
+        - createdAt
+        - job
+        - sourceJobId
+        - status
+      type: object
+    CopyPresignedUrlData_attributes:
+      description: '`expiresAt` is when the URL stops accepting uploads.'
+      properties:
+        uri:
+          example: https://example.com/path/to/scene.pb
+          type: string
+        path:
+          description: The path of the file this URL uploads.
+          example: scene/scene.pb
+          type: string
+        expiresAt:
+          example: 2020-01-01T12:00:00Z
+          format: date-time
+          type: string
+        headers:
+          additionalProperties:
+            type: string
+          description:
+            Headers the upload request must send, such as `Content-Type`.
+            Sending different values or leaving one out makes the upload fail.
+          type: object
+      required:
+        - path
+        - uri
+      type: object
+    CopySourceJobData_attributes:
+      description: |
+        The job's `status` and timestamps. `completedAt` is omitted until the job has succeeded or failed. `result` is present only when the job has succeeded, and `errors` only when it has failed.
+      properties:
+        status:
+          enum:
+            - queued
+            - running
+            - succeeded
+            - failed
+          example: running
+          type: string
+        job:
+          description: What the job copies.
+          discriminator:
+            mapping:
+              scene: '#/components/schemas/SceneCopySourceJob'
+            propertyName: type
+          oneOf:
+            - $ref: '#/components/schemas/SceneCopySourceJob'
+        result:
+          description: What the job created in the destination.
+          discriminator:
+            mapping:
+              scene: '#/components/schemas/SceneCopySourceJobResult'
+            propertyName: type
+          oneOf:
+            - $ref: '#/components/schemas/SceneCopySourceJobResult'
+        createdAt:
+          example: 2020-01-01T12:00:00Z
+          format: date-time
+          type: string
+        completedAt:
+          example: 2020-01-01T12:00:00Z
+          format: date-time
+          type: string
+        errors:
+          items:
+            $ref: '#/components/schemas/ApiError'
+          maxItems: 20
+          type: array
+          uniqueItems: true
+      required:
+        - createdAt
+        - job
+        - status
       type: object
     FileMetadataData_attributes:
       properties:
@@ -21773,6 +23457,13 @@ components:
           format: uuid
           maxLength: 36
           type: string
+        scopes:
+          description: The effective scopes granted to the `stream-key`.
+          example:
+            - property-key-policy.read
+          items:
+            type: string
+          type: array
       required:
         - created
         - expiry
@@ -22241,7 +23932,20 @@ components:
     OAuth2:
       flows:
         clientCredentials:
-          scopes: {}
+          scopes:
+            copy-destinations.*: Read and write access to copy-destination endpoints
+            copy-destinations.read: Read-only access to copy-destination endpoints
+            copy-destinations.write: Write-only access to copy-destination endpoints
+            copy-destination-jobs.*:
+              Read and write access to copy-destination-job
+              endpoints
+            copy-destination-jobs.read: Read-only access to copy-destination-job endpoints
+            copy-destination-jobs.write:
+              Create, update, and upload files to copy-destination-jobs,
+              and get them by ID
+            copy-source-jobs.*: Read and write access to copy-source-job endpoints
+            copy-source-jobs.read: Read-only access to copy-source-job endpoints
+            copy-source-jobs.write: Write-only access to copy-source-job endpoints
           tokenUrl: /oauth2/token
       type: oauth2
     OAuth2Internal:

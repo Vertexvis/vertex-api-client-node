@@ -1425,6 +1425,465 @@ export interface ColorMaterialNullable {
 /**
  *
  * @export
+ * @interface CopyDestination
+ */
+export interface CopyDestination {
+  /**
+   *
+   * @type {CopyDestinationData}
+   * @memberof CopyDestination
+   */
+  data: CopyDestinationData;
+  /**
+   *
+   * @type {{ [key: string]: Link; }}
+   * @memberof CopyDestination
+   */
+  links?: { [key: string]: Link };
+}
+/**
+ *
+ * @export
+ * @interface CopyDestinationData
+ */
+export interface CopyDestinationData {
+  /**
+   * ID of the resource.
+   * @type {string}
+   * @memberof CopyDestinationData
+   */
+  id: string;
+  /**
+   *
+   * @type {string}
+   * @memberof CopyDestinationData
+   */
+  type: CopyDestinationDataTypeEnum;
+  /**
+   *
+   * @type {CopyDestinationDataAttributes}
+   * @memberof CopyDestinationData
+   */
+  attributes: CopyDestinationDataAttributes;
+}
+
+export const CopyDestinationDataTypeEnum = {
+  CopyDestination: 'copy-destination',
+} as const;
+
+export type CopyDestinationDataTypeEnum =
+  (typeof CopyDestinationDataTypeEnum)[keyof typeof CopyDestinationDataTypeEnum];
+
+/**
+ *
+ * @export
+ * @interface CopyDestinationDataAttributes
+ */
+export interface CopyDestinationDataAttributes {
+  /**
+   * Name of the copy destination.
+   * @type {string}
+   * @memberof CopyDestinationDataAttributes
+   */
+  name: string;
+  /**
+   * HTTPS origin of the destination platform.
+   * @type {string}
+   * @memberof CopyDestinationDataAttributes
+   */
+  hostUrl: string;
+  /**
+   * Client ID of the OAuth2 application that the destination account created for this account.
+   * @type {string}
+   * @memberof CopyDestinationDataAttributes
+   */
+  clientId: string;
+  /**
+   *
+   * @type {string}
+   * @memberof CopyDestinationDataAttributes
+   */
+  createdAt: string;
+}
+/**
+ *
+ * @export
+ * @interface CopyDestinationJob
+ */
+export interface CopyDestinationJob {
+  /**
+   *
+   * @type {CopyDestinationJobData}
+   * @memberof CopyDestinationJob
+   */
+  data: CopyDestinationJobData;
+  /**
+   *
+   * @type {{ [key: string]: Link; }}
+   * @memberof CopyDestinationJob
+   */
+  links?: { [key: string]: Link };
+}
+/**
+ *
+ * @export
+ * @interface CopyDestinationJobData
+ */
+export interface CopyDestinationJobData {
+  /**
+   * ID of the resource.
+   * @type {string}
+   * @memberof CopyDestinationJobData
+   */
+  id: string;
+  /**
+   *
+   * @type {string}
+   * @memberof CopyDestinationJobData
+   */
+  type: CopyDestinationJobDataTypeEnum;
+  /**
+   *
+   * @type {CopyDestinationJobDataAttributes}
+   * @memberof CopyDestinationJobData
+   */
+  attributes: CopyDestinationJobDataAttributes;
+  /**
+   *
+   * @type {{ [key: string]: Link; }}
+   * @memberof CopyDestinationJobData
+   */
+  links: { [key: string]: Link };
+}
+
+export const CopyDestinationJobDataTypeEnum = {
+  CopyDestinationJob: 'copy-destination-job',
+} as const;
+
+export type CopyDestinationJobDataTypeEnum =
+  (typeof CopyDestinationJobDataTypeEnum)[keyof typeof CopyDestinationJobDataTypeEnum];
+
+/**
+ * The job\'s `status`, `stage`, `sourceJobId` (the `copy-source-job` ID that created this destination job), and timestamps. `stage` is where the job is in the copy: `receiving` until the source has uploaded every file, `uploaded` once the source says it has, then `importing`. A failed job keeps the stage it failed in. `completedAt` is omitted until the job has succeeded or failed. `errors` is present only when the job has failed.
+ * @export
+ * @interface CopyDestinationJobDataAttributes
+ */
+export interface CopyDestinationJobDataAttributes {
+  /**
+   *
+   * @type {string}
+   * @memberof CopyDestinationJobDataAttributes
+   */
+  status: CopyDestinationJobDataAttributesStatusEnum;
+  /**
+   *
+   * @type {string}
+   * @memberof CopyDestinationJobDataAttributes
+   */
+  stage?: CopyDestinationJobDataAttributesStageEnum;
+  /**
+   * ID of the resource.
+   * @type {string}
+   * @memberof CopyDestinationJobDataAttributes
+   */
+  sourceJobId: string;
+  /**
+   * What the job copies.
+   * @type {SceneCopyDestinationJob}
+   * @memberof CopyDestinationJobDataAttributes
+   */
+  job: SceneCopyDestinationJob;
+  /**
+   *
+   * @type {string}
+   * @memberof CopyDestinationJobDataAttributes
+   */
+  createdAt: string;
+  /**
+   *
+   * @type {string}
+   * @memberof CopyDestinationJobDataAttributes
+   */
+  completedAt?: string;
+  /**
+   *
+   * @type {Set<ApiError>}
+   * @memberof CopyDestinationJobDataAttributes
+   */
+  errors?: Set<ApiError>;
+}
+
+export const CopyDestinationJobDataAttributesStatusEnum = {
+  Queued: 'queued',
+  Running: 'running',
+  Succeeded: 'succeeded',
+  Failed: 'failed',
+} as const;
+
+export type CopyDestinationJobDataAttributesStatusEnum =
+  (typeof CopyDestinationJobDataAttributesStatusEnum)[keyof typeof CopyDestinationJobDataAttributesStatusEnum];
+export const CopyDestinationJobDataAttributesStageEnum = {
+  Receiving: 'receiving',
+  Uploaded: 'uploaded',
+  Importing: 'importing',
+} as const;
+
+export type CopyDestinationJobDataAttributesStageEnum =
+  (typeof CopyDestinationJobDataAttributesStageEnum)[keyof typeof CopyDestinationJobDataAttributesStageEnum];
+
+/**
+ *
+ * @export
+ * @interface CopyDestinationJobList
+ */
+export interface CopyDestinationJobList {
+  /**
+   *
+   * @type {Array<CopyDestinationJobData>}
+   * @memberof CopyDestinationJobList
+   */
+  data: Array<CopyDestinationJobData>;
+  /**
+   *
+   * @type {{ [key: string]: Link; }}
+   * @memberof CopyDestinationJobList
+   */
+  links: { [key: string]: Link };
+}
+/**
+ *
+ * @export
+ * @interface CopyDestinationList
+ */
+export interface CopyDestinationList {
+  /**
+   *
+   * @type {Array<CopyDestinationData>}
+   * @memberof CopyDestinationList
+   */
+  data: Array<CopyDestinationData>;
+  /**
+   *
+   * @type {{ [key: string]: Link; }}
+   * @memberof CopyDestinationList
+   */
+  links: { [key: string]: Link };
+}
+/**
+ *
+ * @export
+ * @interface CopyPresignedUrlData
+ */
+export interface CopyPresignedUrlData {
+  /**
+   *
+   * @type {string}
+   * @memberof CopyPresignedUrlData
+   */
+  type: string;
+  /**
+   * ID of the resource.
+   * @type {string}
+   * @memberof CopyPresignedUrlData
+   */
+  id: string;
+  /**
+   *
+   * @type {CopyPresignedUrlDataAttributes}
+   * @memberof CopyPresignedUrlData
+   */
+  attributes: CopyPresignedUrlDataAttributes;
+  /**
+   *
+   * @type {{ [key: string]: Link; }}
+   * @memberof CopyPresignedUrlData
+   */
+  links?: { [key: string]: Link };
+}
+/**
+ * `expiresAt` is when the URL stops accepting uploads.
+ * @export
+ * @interface CopyPresignedUrlDataAttributes
+ */
+export interface CopyPresignedUrlDataAttributes {
+  /**
+   *
+   * @type {string}
+   * @memberof CopyPresignedUrlDataAttributes
+   */
+  uri: string;
+  /**
+   * The path of the file this URL uploads.
+   * @type {string}
+   * @memberof CopyPresignedUrlDataAttributes
+   */
+  path: string;
+  /**
+   *
+   * @type {string}
+   * @memberof CopyPresignedUrlDataAttributes
+   */
+  expiresAt?: string;
+  /**
+   * Headers the upload request must send, such as `Content-Type`. Sending different values or leaving one out makes the upload fail.
+   * @type {{ [key: string]: string; }}
+   * @memberof CopyPresignedUrlDataAttributes
+   */
+  headers?: { [key: string]: string };
+}
+/**
+ *
+ * @export
+ * @interface CopyPresignedUrlList
+ */
+export interface CopyPresignedUrlList {
+  /**
+   *
+   * @type {Array<CopyPresignedUrlData>}
+   * @memberof CopyPresignedUrlList
+   */
+  data: Array<CopyPresignedUrlData>;
+  /**
+   *
+   * @type {{ [key: string]: Link; }}
+   * @memberof CopyPresignedUrlList
+   */
+  links?: { [key: string]: Link };
+}
+/**
+ *
+ * @export
+ * @interface CopySourceJob
+ */
+export interface CopySourceJob {
+  /**
+   *
+   * @type {CopySourceJobData}
+   * @memberof CopySourceJob
+   */
+  data: CopySourceJobData;
+  /**
+   *
+   * @type {{ [key: string]: Link; }}
+   * @memberof CopySourceJob
+   */
+  links?: { [key: string]: Link };
+}
+/**
+ *
+ * @export
+ * @interface CopySourceJobData
+ */
+export interface CopySourceJobData {
+  /**
+   * ID of the resource.
+   * @type {string}
+   * @memberof CopySourceJobData
+   */
+  id: string;
+  /**
+   *
+   * @type {string}
+   * @memberof CopySourceJobData
+   */
+  type: CopySourceJobDataTypeEnum;
+  /**
+   *
+   * @type {CopySourceJobDataAttributes}
+   * @memberof CopySourceJobData
+   */
+  attributes: CopySourceJobDataAttributes;
+  /**
+   *
+   * @type {{ [key: string]: Link; }}
+   * @memberof CopySourceJobData
+   */
+  links: { [key: string]: Link };
+}
+
+export const CopySourceJobDataTypeEnum = {
+  CopySourceJob: 'copy-source-job',
+} as const;
+
+export type CopySourceJobDataTypeEnum =
+  (typeof CopySourceJobDataTypeEnum)[keyof typeof CopySourceJobDataTypeEnum];
+
+/**
+ * The job\'s `status` and timestamps. `completedAt` is omitted until the job has succeeded or failed. `result` is present only when the job has succeeded, and `errors` only when it has failed.
+ * @export
+ * @interface CopySourceJobDataAttributes
+ */
+export interface CopySourceJobDataAttributes {
+  /**
+   *
+   * @type {string}
+   * @memberof CopySourceJobDataAttributes
+   */
+  status: CopySourceJobDataAttributesStatusEnum;
+  /**
+   * What the job copies.
+   * @type {SceneCopySourceJob}
+   * @memberof CopySourceJobDataAttributes
+   */
+  job: SceneCopySourceJob;
+  /**
+   * What the job created in the destination.
+   * @type {SceneCopySourceJobResult}
+   * @memberof CopySourceJobDataAttributes
+   */
+  result?: SceneCopySourceJobResult;
+  /**
+   *
+   * @type {string}
+   * @memberof CopySourceJobDataAttributes
+   */
+  createdAt: string;
+  /**
+   *
+   * @type {string}
+   * @memberof CopySourceJobDataAttributes
+   */
+  completedAt?: string;
+  /**
+   *
+   * @type {Set<ApiError>}
+   * @memberof CopySourceJobDataAttributes
+   */
+  errors?: Set<ApiError>;
+}
+
+export const CopySourceJobDataAttributesStatusEnum = {
+  Queued: 'queued',
+  Running: 'running',
+  Succeeded: 'succeeded',
+  Failed: 'failed',
+} as const;
+
+export type CopySourceJobDataAttributesStatusEnum =
+  (typeof CopySourceJobDataAttributesStatusEnum)[keyof typeof CopySourceJobDataAttributesStatusEnum];
+
+/**
+ *
+ * @export
+ * @interface CopySourceJobList
+ */
+export interface CopySourceJobList {
+  /**
+   *
+   * @type {Array<CopySourceJobData>}
+   * @memberof CopySourceJobList
+   */
+  data: Array<CopySourceJobData>;
+  /**
+   *
+   * @type {{ [key: string]: Link; }}
+   * @memberof CopySourceJobList
+   */
+  links: { [key: string]: Link };
+}
+/**
+ *
+ * @export
  * @interface CreateAccountRequest
  */
 export interface CreateAccountRequest {
@@ -1605,6 +2064,249 @@ export const CreateCollaborationContextRequestDataTypeEnum = {
 export type CreateCollaborationContextRequestDataTypeEnum =
   (typeof CreateCollaborationContextRequestDataTypeEnum)[keyof typeof CreateCollaborationContextRequestDataTypeEnum];
 
+/**
+ *
+ * @export
+ * @interface CreateCopyDestinationJobRequest
+ */
+export interface CreateCopyDestinationJobRequest {
+  /**
+   *
+   * @type {CreateCopyDestinationJobRequestData}
+   * @memberof CreateCopyDestinationJobRequest
+   */
+  data: CreateCopyDestinationJobRequestData;
+}
+/**
+ *
+ * @export
+ * @interface CreateCopyDestinationJobRequestData
+ */
+export interface CreateCopyDestinationJobRequestData {
+  /**
+   *
+   * @type {string}
+   * @memberof CreateCopyDestinationJobRequestData
+   */
+  type: CreateCopyDestinationJobRequestDataTypeEnum;
+  /**
+   *
+   * @type {CreateCopyDestinationJobRequestDataAttributes}
+   * @memberof CreateCopyDestinationJobRequestData
+   */
+  attributes: CreateCopyDestinationJobRequestDataAttributes;
+}
+
+export const CreateCopyDestinationJobRequestDataTypeEnum = {
+  CopyDestinationJob: 'copy-destination-job',
+} as const;
+
+export type CreateCopyDestinationJobRequestDataTypeEnum =
+  (typeof CreateCopyDestinationJobRequestDataTypeEnum)[keyof typeof CreateCopyDestinationJobRequestDataTypeEnum];
+
+/**
+ * `sourceJobId` is the `copy-source-job` ID that created this destination job. `job` describes what the job copies.
+ * @export
+ * @interface CreateCopyDestinationJobRequestDataAttributes
+ */
+export interface CreateCopyDestinationJobRequestDataAttributes {
+  /**
+   * ID of the resource.
+   * @type {string}
+   * @memberof CreateCopyDestinationJobRequestDataAttributes
+   */
+  sourceJobId: string;
+  /**
+   * What the job copies. `type` selects the kind of copy.
+   * @type {CreateSceneCopyDestinationJob}
+   * @memberof CreateCopyDestinationJobRequestDataAttributes
+   */
+  job: CreateSceneCopyDestinationJob;
+}
+/**
+ *
+ * @export
+ * @interface CreateCopyDestinationJobUploadUrlsRequest
+ */
+export interface CreateCopyDestinationJobUploadUrlsRequest {
+  /**
+   *
+   * @type {CreateCopyDestinationJobUploadUrlsRequestData}
+   * @memberof CreateCopyDestinationJobUploadUrlsRequest
+   */
+  data: CreateCopyDestinationJobUploadUrlsRequestData;
+}
+/**
+ *
+ * @export
+ * @interface CreateCopyDestinationJobUploadUrlsRequestData
+ */
+export interface CreateCopyDestinationJobUploadUrlsRequestData {
+  /**
+   *
+   * @type {string}
+   * @memberof CreateCopyDestinationJobUploadUrlsRequestData
+   */
+  type: CreateCopyDestinationJobUploadUrlsRequestDataTypeEnum;
+  /**
+   *
+   * @type {CreateCopyDestinationJobUploadUrlsRequestDataAttributes}
+   * @memberof CreateCopyDestinationJobUploadUrlsRequestData
+   */
+  attributes: CreateCopyDestinationJobUploadUrlsRequestDataAttributes;
+}
+
+export const CreateCopyDestinationJobUploadUrlsRequestDataTypeEnum = {
+  UploadUrl: 'upload-url',
+} as const;
+
+export type CreateCopyDestinationJobUploadUrlsRequestDataTypeEnum =
+  (typeof CreateCopyDestinationJobUploadUrlsRequestDataTypeEnum)[keyof typeof CreateCopyDestinationJobUploadUrlsRequestDataTypeEnum];
+
+/**
+ *
+ * @export
+ * @interface CreateCopyDestinationJobUploadUrlsRequestDataAttributes
+ */
+export interface CreateCopyDestinationJobUploadUrlsRequestDataAttributes {
+  /**
+   * The files to upload, from 1 to 1000. Each `path` is relative to the job, such as `scene/scene.pb`, and must be one the job accepts.
+   * @type {Array<CreateCopyDestinationJobUploadUrlsRequestDataAttributesFiles>}
+   * @memberof CreateCopyDestinationJobUploadUrlsRequestDataAttributes
+   */
+  files: Array<CreateCopyDestinationJobUploadUrlsRequestDataAttributesFiles>;
+}
+/**
+ *
+ * @export
+ * @interface CreateCopyDestinationJobUploadUrlsRequestDataAttributesFiles
+ */
+export interface CreateCopyDestinationJobUploadUrlsRequestDataAttributesFiles {
+  /**
+   *
+   * @type {string}
+   * @memberof CreateCopyDestinationJobUploadUrlsRequestDataAttributesFiles
+   */
+  path: string;
+}
+/**
+ *
+ * @export
+ * @interface CreateCopyDestinationRequest
+ */
+export interface CreateCopyDestinationRequest {
+  /**
+   *
+   * @type {CreateCopyDestinationRequestData}
+   * @memberof CreateCopyDestinationRequest
+   */
+  data: CreateCopyDestinationRequestData;
+}
+/**
+ *
+ * @export
+ * @interface CreateCopyDestinationRequestData
+ */
+export interface CreateCopyDestinationRequestData {
+  /**
+   *
+   * @type {string}
+   * @memberof CreateCopyDestinationRequestData
+   */
+  type: CreateCopyDestinationRequestDataTypeEnum;
+  /**
+   *
+   * @type {CreateCopyDestinationRequestDataAttributes}
+   * @memberof CreateCopyDestinationRequestData
+   */
+  attributes: CreateCopyDestinationRequestDataAttributes;
+}
+
+export const CreateCopyDestinationRequestDataTypeEnum = {
+  CopyDestination: 'copy-destination',
+} as const;
+
+export type CreateCopyDestinationRequestDataTypeEnum =
+  (typeof CreateCopyDestinationRequestDataTypeEnum)[keyof typeof CreateCopyDestinationRequestDataTypeEnum];
+
+/**
+ *
+ * @export
+ * @interface CreateCopyDestinationRequestDataAttributes
+ */
+export interface CreateCopyDestinationRequestDataAttributes {
+  /**
+   * Name of the copy destination.
+   * @type {string}
+   * @memberof CreateCopyDestinationRequestDataAttributes
+   */
+  name: string;
+  /**
+   * HTTPS origin of the destination platform, such as `https://platform.vertexvis.com`. The host must be a domain name. A port, path, query, fragment, or user info is rejected.
+   * @type {string}
+   * @memberof CreateCopyDestinationRequestDataAttributes
+   */
+  hostUrl: string;
+  /**
+   * Client ID of the OAuth2 application that the destination account created for this account. A token is requested from the destination before the copy destination is saved.
+   * @type {string}
+   * @memberof CreateCopyDestinationRequestDataAttributes
+   */
+  clientId: string;
+}
+/**
+ *
+ * @export
+ * @interface CreateCopySourceJobRequest
+ */
+export interface CreateCopySourceJobRequest {
+  /**
+   *
+   * @type {CreateCopySourceJobRequestData}
+   * @memberof CreateCopySourceJobRequest
+   */
+  data: CreateCopySourceJobRequestData;
+}
+/**
+ *
+ * @export
+ * @interface CreateCopySourceJobRequestData
+ */
+export interface CreateCopySourceJobRequestData {
+  /**
+   *
+   * @type {string}
+   * @memberof CreateCopySourceJobRequestData
+   */
+  type: CreateCopySourceJobRequestDataTypeEnum;
+  /**
+   *
+   * @type {CreateCopySourceJobRequestDataAttributes}
+   * @memberof CreateCopySourceJobRequestData
+   */
+  attributes: CreateCopySourceJobRequestDataAttributes;
+}
+
+export const CreateCopySourceJobRequestDataTypeEnum = {
+  CopySourceJob: 'copy-source-job',
+} as const;
+
+export type CreateCopySourceJobRequestDataTypeEnum =
+  (typeof CreateCopySourceJobRequestDataTypeEnum)[keyof typeof CreateCopySourceJobRequestDataTypeEnum];
+
+/**
+ *
+ * @export
+ * @interface CreateCopySourceJobRequestDataAttributes
+ */
+export interface CreateCopySourceJobRequestDataAttributes {
+  /**
+   * What the job copies. `type` selects the kind of copy.
+   * @type {SceneCopySourceJob}
+   * @memberof CreateCopySourceJobRequestDataAttributes
+   */
+  job: SceneCopySourceJob;
+}
 /**
  * Document annotation used when creating a document reference.
  * @export
@@ -2686,6 +3388,27 @@ export interface CreateSceneAnnotationSetRequestDataAttributes {
   suppliedId?: string;
 }
 /**
+ * Parameters for creating a `scene` `copy-destination-job`.
+ * @export
+ * @interface CreateSceneCopyDestinationJob
+ */
+export interface CreateSceneCopyDestinationJob {
+  /**
+   *
+   * @type {string}
+   * @memberof CreateSceneCopyDestinationJob
+   */
+  type: CreateSceneCopyDestinationJobTypeEnum;
+}
+
+export const CreateSceneCopyDestinationJobTypeEnum = {
+  Scene: 'scene',
+} as const;
+
+export type CreateSceneCopyDestinationJobTypeEnum =
+  (typeof CreateSceneCopyDestinationJobTypeEnum)[keyof typeof CreateSceneCopyDestinationJobTypeEnum];
+
+/**
  * Support a query expression for a scene alteration.  To perform a standard item alteration: ```json {   \"data\" : {     \"type\" : \"scene-alteration-expression\",     \"attributes\" : {       \"operations\" : [         {           \"expression\" : {             \"type\" : \"query-operand\",             \"query\" : {               \"type\" : \"query-by-id\",               \"value\" : \"{SCENE_ITEM_ID}\"             }           },           \"changes\" : [             {               \"type\" : \"change-visibility\",               \"visible\" : false             }           ]         }       ]     }   } } ``` To perform a join of two metadata queries, i.e, an \"and\" query: ```json {   \"data\" : {     \"type\" : \"scene-alteration-expression\",     \"attributes\" : {       \"operations\" : [         {           \"expression\" : {             \"type\" : \"and\",             \"left\" : {               \"type\" : \"query-operand\",               \"query\" : {                 \"type\" : \"query-by-metadata\",                 \"filter\" : \"vdXUKl2pQr\",                 \"keys\" : [                   \"jxIuahIdXS\",                   \"9tegKF6acH\"                 ]               }             },             \"right\" : {               \"type\" : \"query-operand\",               \"query\" : {                 \"type\" : \"query-by-metadata\",                 \"filter\" : \"IE8P9JRPXC\",                 \"keys\" : [                   \"5ggPOzw4bT\",                   \"7xQrQE5Q67\"                 ]               }             }           },           \"changes\" : [             {               \"type\" : \"change-visibility\",               \"visible\" : false             }           ]         }       ]     }   } } ``` To provide more complex queries, the left/right also accept or/and expressions. Here\'s an example of a nested `or` item based query: ```json {   \"data\" : {     \"type\" : \"scene-alteration-expression\",     \"attributes\" : {       \"operations\" : [         {           \"expression\" : {             \"type\" : \"or\",             \"left\" : {               \"type\" : \"or\",               \"left\" : {                 \"type\" : \"query-operand\",                 \"query\" : {                   \"type\" : \"query-by-id\",                   \"value\" : \"{SCENE_ITEM_ID_1}\"                 }               },               \"right\" : {                 \"type\" : \"query-operand\",                 \"query\" : {                   \"type\" : \"query-by-id\",                   \"value\" : \"{SCENE_ITEM_ID_2}\"                 }               }             },             \"right\" : {               \"type\" : \"query-operand\",               \"query\" : {                 \"type\" : \"query-by-id\",                 \"value\" : \"{SCENE_ITEM_ID_3}\"               }             }           },           \"changes\" : [             {               \"type\" : \"change-visibility\",               \"visible\" : false             }           ]         }       ]     }   } } ```
  * @export
  * @interface CreateSceneExpressionAlterationRequest
@@ -3480,6 +4203,12 @@ export interface CreateStreamKeyRequestDataAttributes {
    * @memberof CreateStreamKeyRequestDataAttributes
    */
   withSearchSession?: boolean;
+  /**
+   * An optional list of scopes to grant to the `stream-key`. Each scope must be granted to the caller, either directly or through its resource wildcard (for example, `property-key-policy.*` grants `property-key-policy.read`). If omitted or empty, the `stream-key` inherits the caller\'s scopes.
+   * @type {Array<string>}
+   * @memberof CreateStreamKeyRequestDataAttributes
+   */
+  scopes?: Array<string>;
 }
 /**
  *
@@ -8708,6 +9437,93 @@ export interface SceneAnnotationSetList {
   links: { [key: string]: Link };
 }
 /**
+ * Details for a `scene` `copy-destination-job`. `sceneId` is the `scene` created in the destination, omitted until the scene is created.
+ * @export
+ * @interface SceneCopyDestinationJob
+ */
+export interface SceneCopyDestinationJob {
+  /**
+   *
+   * @type {string}
+   * @memberof SceneCopyDestinationJob
+   */
+  type: SceneCopyDestinationJobTypeEnum;
+  /**
+   * ID of the resource.
+   * @type {string}
+   * @memberof SceneCopyDestinationJob
+   */
+  sceneId?: string;
+}
+
+export const SceneCopyDestinationJobTypeEnum = {
+  Scene: 'scene',
+} as const;
+
+export type SceneCopyDestinationJobTypeEnum =
+  (typeof SceneCopyDestinationJobTypeEnum)[keyof typeof SceneCopyDestinationJobTypeEnum];
+
+/**
+ * Copy a `scene` to a `copy-destination`. `sceneId` is the scene to copy, and `copyDestinationId` is the `copy-destination` to copy it to.
+ * @export
+ * @interface SceneCopySourceJob
+ */
+export interface SceneCopySourceJob {
+  /**
+   *
+   * @type {string}
+   * @memberof SceneCopySourceJob
+   */
+  type: SceneCopySourceJobTypeEnum;
+  /**
+   * ID of the resource.
+   * @type {string}
+   * @memberof SceneCopySourceJob
+   */
+  sceneId: string;
+  /**
+   * ID of the resource.
+   * @type {string}
+   * @memberof SceneCopySourceJob
+   */
+  copyDestinationId: string;
+}
+
+export const SceneCopySourceJobTypeEnum = {
+  Scene: 'scene',
+} as const;
+
+export type SceneCopySourceJobTypeEnum =
+  (typeof SceneCopySourceJobTypeEnum)[keyof typeof SceneCopySourceJobTypeEnum];
+
+/**
+ * The result of a `scene` job. `sceneId` is the scene created in the destination account.
+ * @export
+ * @interface SceneCopySourceJobResult
+ */
+export interface SceneCopySourceJobResult {
+  /**
+   *
+   * @type {string}
+   * @memberof SceneCopySourceJobResult
+   */
+  type: SceneCopySourceJobResultTypeEnum;
+  /**
+   * ID of the resource.
+   * @type {string}
+   * @memberof SceneCopySourceJobResult
+   */
+  sceneId: string;
+}
+
+export const SceneCopySourceJobResultTypeEnum = {
+  Scene: 'scene',
+} as const;
+
+export type SceneCopySourceJobResultTypeEnum =
+  (typeof SceneCopySourceJobResultTypeEnum)[keyof typeof SceneCopySourceJobResultTypeEnum];
+
+/**
  *
  * @export
  * @interface SceneData
@@ -10265,6 +11081,12 @@ export interface StreamKeyDataAttributes {
    * @memberof StreamKeyDataAttributes
    */
   propertyKeyPolicyId?: string;
+  /**
+   * The effective scopes granted to the `stream-key`.
+   * @type {Array<string>}
+   * @memberof StreamKeyDataAttributes
+   */
+  scopes?: Array<string>;
 }
 /**
  *
@@ -10866,6 +11688,120 @@ export interface UpdateApplicationRequestDataAttributes {
    * @memberof UpdateApplicationRequestDataAttributes
    */
   redirect_uris?: Array<string>;
+}
+/**
+ *
+ * @export
+ * @interface UpdateCopyDestinationJobRequest
+ */
+export interface UpdateCopyDestinationJobRequest {
+  /**
+   *
+   * @type {UpdateCopyDestinationJobRequestData}
+   * @memberof UpdateCopyDestinationJobRequest
+   */
+  data: UpdateCopyDestinationJobRequestData;
+}
+/**
+ *
+ * @export
+ * @interface UpdateCopyDestinationJobRequestData
+ */
+export interface UpdateCopyDestinationJobRequestData {
+  /**
+   *
+   * @type {string}
+   * @memberof UpdateCopyDestinationJobRequestData
+   */
+  type: UpdateCopyDestinationJobRequestDataTypeEnum;
+  /**
+   *
+   * @type {UpdateCopyDestinationJobRequestDataAttributes}
+   * @memberof UpdateCopyDestinationJobRequestData
+   */
+  attributes: UpdateCopyDestinationJobRequestDataAttributes;
+}
+
+export const UpdateCopyDestinationJobRequestDataTypeEnum = {
+  CopyDestinationJob: 'copy-destination-job',
+} as const;
+
+export type UpdateCopyDestinationJobRequestDataTypeEnum =
+  (typeof UpdateCopyDestinationJobRequestDataTypeEnum)[keyof typeof UpdateCopyDestinationJobRequestDataTypeEnum];
+
+/**
+ *
+ * @export
+ * @interface UpdateCopyDestinationJobRequestDataAttributes
+ */
+export interface UpdateCopyDestinationJobRequestDataAttributes {
+  /**
+   * The stage to move the job to, once every file is uploaded. The server makes every other stage change.
+   * @type {string}
+   * @memberof UpdateCopyDestinationJobRequestDataAttributes
+   */
+  stage?: UpdateCopyDestinationJobRequestDataAttributesStageEnum;
+}
+
+export const UpdateCopyDestinationJobRequestDataAttributesStageEnum = {
+  Uploaded: 'uploaded',
+} as const;
+
+export type UpdateCopyDestinationJobRequestDataAttributesStageEnum =
+  (typeof UpdateCopyDestinationJobRequestDataAttributesStageEnum)[keyof typeof UpdateCopyDestinationJobRequestDataAttributesStageEnum];
+
+/**
+ *
+ * @export
+ * @interface UpdateCopyDestinationRequest
+ */
+export interface UpdateCopyDestinationRequest {
+  /**
+   *
+   * @type {UpdateCopyDestinationRequestData}
+   * @memberof UpdateCopyDestinationRequest
+   */
+  data: UpdateCopyDestinationRequestData;
+}
+/**
+ *
+ * @export
+ * @interface UpdateCopyDestinationRequestData
+ */
+export interface UpdateCopyDestinationRequestData {
+  /**
+   *
+   * @type {string}
+   * @memberof UpdateCopyDestinationRequestData
+   */
+  type: UpdateCopyDestinationRequestDataTypeEnum;
+  /**
+   *
+   * @type {UpdateCopyDestinationRequestDataAttributes}
+   * @memberof UpdateCopyDestinationRequestData
+   */
+  attributes: UpdateCopyDestinationRequestDataAttributes;
+}
+
+export const UpdateCopyDestinationRequestDataTypeEnum = {
+  CopyDestination: 'copy-destination',
+} as const;
+
+export type UpdateCopyDestinationRequestDataTypeEnum =
+  (typeof UpdateCopyDestinationRequestDataTypeEnum)[keyof typeof UpdateCopyDestinationRequestDataTypeEnum];
+
+/**
+ *
+ * @export
+ * @interface UpdateCopyDestinationRequestDataAttributes
+ */
+export interface UpdateCopyDestinationRequestDataAttributes {
+  /**
+   * Name of the copy destination.
+   * @type {string}
+   * @memberof UpdateCopyDestinationRequestDataAttributes
+   */
+  name?: string;
 }
 /**
  *
@@ -16447,6 +17383,1831 @@ export class CollaborationContextsApi extends BaseAPI {
 }
 
 /**
+ * CopyDataApi - axios parameter creator
+ * @export
+ */
+export const CopyDataApiAxiosParamCreator = function (
+  configuration?: Configuration
+) {
+  return {
+    /**
+     * Create a `copy-destination`, the platform and OAuth2 application this account copies to. A token is requested from the destination before the `copy-destination` is saved, so a request fails if the destination rejects the client ID or can\'t be reached. **Preview:** This is a preview API and is subject to change.
+     * @param {CreateCopyDestinationRequest} createCopyDestinationRequest
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    createCopyDestination: async (
+      createCopyDestinationRequest: CreateCopyDestinationRequest,
+      options: AxiosRequestConfig = {}
+    ): Promise<RequestArgs> => {
+      // verify required parameter 'createCopyDestinationRequest' is not null or undefined
+      assertParamExists(
+        'createCopyDestination',
+        'createCopyDestinationRequest',
+        createCopyDestinationRequest
+      );
+      const localVarPath = `/copy-destinations`;
+      // use dummy base URL string because the URL constructor only accepts absolute URLs.
+      const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+      let baseOptions;
+      if (configuration) {
+        baseOptions = configuration.baseOptions;
+      }
+
+      const localVarRequestOptions = {
+        method: 'POST',
+        ...baseOptions,
+        ...options,
+      };
+      const localVarHeaderParameter = {} as any;
+      const localVarQueryParameter = {} as any;
+
+      // authentication OAuth2 required
+      // oauth required
+      await setOAuthToObject(
+        localVarHeaderParameter,
+        'OAuth2',
+        ['copy-destinations.*', 'copy-destinations.write'],
+        configuration
+      );
+
+      localVarHeaderParameter['Content-Type'] = 'application/vnd.api+json';
+
+      setSearchParams(localVarUrlObj, localVarQueryParameter);
+      let headersFromBaseOptions = baseOptions?.headers ?? {};
+      localVarRequestOptions.headers = {
+        ...localVarHeaderParameter,
+        ...headersFromBaseOptions,
+        ...options.headers,
+      };
+      localVarRequestOptions.data = serializeDataIfNeeded(
+        createCopyDestinationRequest,
+        localVarRequestOptions,
+        configuration
+      );
+
+      return {
+        url: toPathString(localVarUrlObj),
+        options: localVarRequestOptions,
+      };
+    },
+    /**
+     * Create a `copy-destination-job` to track an incoming copy into this account. The request is idempotent on `sourceJobId`: if a job already exists for that `sourceJobId` in this account, the existing job is returned unchanged with `202 Accepted`, even if its `job` differs or it has already succeeded or failed. Poll the returned `copy-destination-job`, whose `self` link is also returned in the `content-location` header, until its status is `succeeded` or `failed`. `GET /copy-destination-jobs/{id}` accepts `copy-destination-jobs.write` as well as `copy-destination-jobs.read`. **Preview:** This is a preview API and is subject to change.
+     * @param {CreateCopyDestinationJobRequest} createCopyDestinationJobRequest
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    createCopyDestinationJob: async (
+      createCopyDestinationJobRequest: CreateCopyDestinationJobRequest,
+      options: AxiosRequestConfig = {}
+    ): Promise<RequestArgs> => {
+      // verify required parameter 'createCopyDestinationJobRequest' is not null or undefined
+      assertParamExists(
+        'createCopyDestinationJob',
+        'createCopyDestinationJobRequest',
+        createCopyDestinationJobRequest
+      );
+      const localVarPath = `/copy-destination-jobs`;
+      // use dummy base URL string because the URL constructor only accepts absolute URLs.
+      const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+      let baseOptions;
+      if (configuration) {
+        baseOptions = configuration.baseOptions;
+      }
+
+      const localVarRequestOptions = {
+        method: 'POST',
+        ...baseOptions,
+        ...options,
+      };
+      const localVarHeaderParameter = {} as any;
+      const localVarQueryParameter = {} as any;
+
+      // authentication OAuth2 required
+      // oauth required
+      await setOAuthToObject(
+        localVarHeaderParameter,
+        'OAuth2',
+        ['copy-destination-jobs.*', 'copy-destination-jobs.write'],
+        configuration
+      );
+
+      localVarHeaderParameter['Content-Type'] = 'application/vnd.api+json';
+
+      setSearchParams(localVarUrlObj, localVarQueryParameter);
+      let headersFromBaseOptions = baseOptions?.headers ?? {};
+      localVarRequestOptions.headers = {
+        ...localVarHeaderParameter,
+        ...headersFromBaseOptions,
+        ...options.headers,
+      };
+      localVarRequestOptions.data = serializeDataIfNeeded(
+        createCopyDestinationJobRequest,
+        localVarRequestOptions,
+        configuration
+      );
+
+      return {
+        url: toPathString(localVarUrlObj),
+        options: localVarRequestOptions,
+      };
+    },
+    /**
+     * Create upload URLs for files of a `copy-destination-job`. Returns one `presigned-url` per requested file, in request order. Upload each file with an HTTP PUT to its `uri` before `expiresAt`, sending every header in `headers`. Request new URLs if one expires before its upload finishes. Only a job in the `receiving` stage accepts uploads; otherwise the request fails with a `FailedPrecondition` error. Retry a 503. **Preview:** This is a preview API and is subject to change.
+     * @param {string} id The &#x60;copy-destination-job&#x60; ID.
+     * @param {CreateCopyDestinationJobUploadUrlsRequest} createCopyDestinationJobUploadUrlsRequest
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    createCopyDestinationJobUploadUrls: async (
+      id: string,
+      createCopyDestinationJobUploadUrlsRequest: CreateCopyDestinationJobUploadUrlsRequest,
+      options: AxiosRequestConfig = {}
+    ): Promise<RequestArgs> => {
+      // verify required parameter 'id' is not null or undefined
+      assertParamExists('createCopyDestinationJobUploadUrls', 'id', id);
+      // verify required parameter 'createCopyDestinationJobUploadUrlsRequest' is not null or undefined
+      assertParamExists(
+        'createCopyDestinationJobUploadUrls',
+        'createCopyDestinationJobUploadUrlsRequest',
+        createCopyDestinationJobUploadUrlsRequest
+      );
+      const localVarPath = `/copy-destination-jobs/{id}/upload-urls`.replace(
+        `{${'id'}}`,
+        encodeURIComponent(String(id))
+      );
+      // use dummy base URL string because the URL constructor only accepts absolute URLs.
+      const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+      let baseOptions;
+      if (configuration) {
+        baseOptions = configuration.baseOptions;
+      }
+
+      const localVarRequestOptions = {
+        method: 'POST',
+        ...baseOptions,
+        ...options,
+      };
+      const localVarHeaderParameter = {} as any;
+      const localVarQueryParameter = {} as any;
+
+      // authentication OAuth2 required
+      // oauth required
+      await setOAuthToObject(
+        localVarHeaderParameter,
+        'OAuth2',
+        ['copy-destination-jobs.*', 'copy-destination-jobs.write'],
+        configuration
+      );
+
+      localVarHeaderParameter['Content-Type'] = 'application/vnd.api+json';
+
+      setSearchParams(localVarUrlObj, localVarQueryParameter);
+      let headersFromBaseOptions = baseOptions?.headers ?? {};
+      localVarRequestOptions.headers = {
+        ...localVarHeaderParameter,
+        ...headersFromBaseOptions,
+        ...options.headers,
+      };
+      localVarRequestOptions.data = serializeDataIfNeeded(
+        createCopyDestinationJobUploadUrlsRequest,
+        localVarRequestOptions,
+        configuration
+      );
+
+      return {
+        url: toPathString(localVarUrlObj),
+        options: localVarRequestOptions,
+      };
+    },
+    /**
+     * Create a `copy-source-job` that copies data from this account to one of its `copy-destination`s. The job runs asynchronously. Poll the returned `copy-source-job`, whose `self` link is also returned in the `content-location` header, until its status is `succeeded` or `failed`. The copied data is created in the destination\'s account. Polling requires the `copy-source-jobs.read` or `copy-source-jobs.*` scope. A `scene` job requires `sceneId` and `copyDestinationId`. The scene isn\'t checked before the job is created, so a job for a scene that doesn\'t exist fails. A `copyDestinationId` that isn\'t one of this account\'s `copy-destination`s returns a 404. A 503 means the job was created but couldn\'t be started. The job is listed with a `failed` status, and retrying creates a new job. **Preview:** This is a preview API and is subject to change.
+     * @param {CreateCopySourceJobRequest} createCopySourceJobRequest
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    createCopySourceJob: async (
+      createCopySourceJobRequest: CreateCopySourceJobRequest,
+      options: AxiosRequestConfig = {}
+    ): Promise<RequestArgs> => {
+      // verify required parameter 'createCopySourceJobRequest' is not null or undefined
+      assertParamExists(
+        'createCopySourceJob',
+        'createCopySourceJobRequest',
+        createCopySourceJobRequest
+      );
+      const localVarPath = `/copy-source-jobs`;
+      // use dummy base URL string because the URL constructor only accepts absolute URLs.
+      const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+      let baseOptions;
+      if (configuration) {
+        baseOptions = configuration.baseOptions;
+      }
+
+      const localVarRequestOptions = {
+        method: 'POST',
+        ...baseOptions,
+        ...options,
+      };
+      const localVarHeaderParameter = {} as any;
+      const localVarQueryParameter = {} as any;
+
+      // authentication OAuth2 required
+      // oauth required
+      await setOAuthToObject(
+        localVarHeaderParameter,
+        'OAuth2',
+        ['copy-source-jobs.*', 'copy-source-jobs.write'],
+        configuration
+      );
+
+      localVarHeaderParameter['Content-Type'] = 'application/vnd.api+json';
+
+      setSearchParams(localVarUrlObj, localVarQueryParameter);
+      let headersFromBaseOptions = baseOptions?.headers ?? {};
+      localVarRequestOptions.headers = {
+        ...localVarHeaderParameter,
+        ...headersFromBaseOptions,
+        ...options.headers,
+      };
+      localVarRequestOptions.data = serializeDataIfNeeded(
+        createCopySourceJobRequest,
+        localVarRequestOptions,
+        configuration
+      );
+
+      return {
+        url: toPathString(localVarUrlObj),
+        options: localVarRequestOptions,
+      };
+    },
+    /**
+     * Delete a `copy-destination`. **Preview:** This is a preview API and is subject to change.
+     * @param {string} id The &#x60;copy-destination&#x60; ID.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    deleteCopyDestination: async (
+      id: string,
+      options: AxiosRequestConfig = {}
+    ): Promise<RequestArgs> => {
+      // verify required parameter 'id' is not null or undefined
+      assertParamExists('deleteCopyDestination', 'id', id);
+      const localVarPath = `/copy-destinations/{id}`.replace(
+        `{${'id'}}`,
+        encodeURIComponent(String(id))
+      );
+      // use dummy base URL string because the URL constructor only accepts absolute URLs.
+      const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+      let baseOptions;
+      if (configuration) {
+        baseOptions = configuration.baseOptions;
+      }
+
+      const localVarRequestOptions = {
+        method: 'DELETE',
+        ...baseOptions,
+        ...options,
+      };
+      const localVarHeaderParameter = {} as any;
+      const localVarQueryParameter = {} as any;
+
+      // authentication OAuth2 required
+      // oauth required
+      await setOAuthToObject(
+        localVarHeaderParameter,
+        'OAuth2',
+        ['copy-destinations.*', 'copy-destinations.write'],
+        configuration
+      );
+
+      setSearchParams(localVarUrlObj, localVarQueryParameter);
+      let headersFromBaseOptions = baseOptions?.headers ?? {};
+      localVarRequestOptions.headers = {
+        ...localVarHeaderParameter,
+        ...headersFromBaseOptions,
+        ...options.headers,
+      };
+
+      return {
+        url: toPathString(localVarUrlObj),
+        options: localVarRequestOptions,
+      };
+    },
+    /**
+     * Get a `copy-destination` by ID. **Preview:** This is a preview API and is subject to change.
+     * @param {string} id The &#x60;copy-destination&#x60; ID.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    getCopyDestination: async (
+      id: string,
+      options: AxiosRequestConfig = {}
+    ): Promise<RequestArgs> => {
+      // verify required parameter 'id' is not null or undefined
+      assertParamExists('getCopyDestination', 'id', id);
+      const localVarPath = `/copy-destinations/{id}`.replace(
+        `{${'id'}}`,
+        encodeURIComponent(String(id))
+      );
+      // use dummy base URL string because the URL constructor only accepts absolute URLs.
+      const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+      let baseOptions;
+      if (configuration) {
+        baseOptions = configuration.baseOptions;
+      }
+
+      const localVarRequestOptions = {
+        method: 'GET',
+        ...baseOptions,
+        ...options,
+      };
+      const localVarHeaderParameter = {} as any;
+      const localVarQueryParameter = {} as any;
+
+      // authentication OAuth2 required
+      // oauth required
+      await setOAuthToObject(
+        localVarHeaderParameter,
+        'OAuth2',
+        ['copy-destinations.*', 'copy-destinations.read'],
+        configuration
+      );
+
+      setSearchParams(localVarUrlObj, localVarQueryParameter);
+      let headersFromBaseOptions = baseOptions?.headers ?? {};
+      localVarRequestOptions.headers = {
+        ...localVarHeaderParameter,
+        ...headersFromBaseOptions,
+        ...options.headers,
+      };
+
+      return {
+        url: toPathString(localVarUrlObj),
+        options: localVarRequestOptions,
+      };
+    },
+    /**
+     * Get a `copy-destination-job` by ID. `errors` is present when the job has failed. **Preview:** This is a preview API and is subject to change.
+     * @param {string} id The &#x60;copy-destination-job&#x60; ID.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    getCopyDestinationJob: async (
+      id: string,
+      options: AxiosRequestConfig = {}
+    ): Promise<RequestArgs> => {
+      // verify required parameter 'id' is not null or undefined
+      assertParamExists('getCopyDestinationJob', 'id', id);
+      const localVarPath = `/copy-destination-jobs/{id}`.replace(
+        `{${'id'}}`,
+        encodeURIComponent(String(id))
+      );
+      // use dummy base URL string because the URL constructor only accepts absolute URLs.
+      const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+      let baseOptions;
+      if (configuration) {
+        baseOptions = configuration.baseOptions;
+      }
+
+      const localVarRequestOptions = {
+        method: 'GET',
+        ...baseOptions,
+        ...options,
+      };
+      const localVarHeaderParameter = {} as any;
+      const localVarQueryParameter = {} as any;
+
+      // authentication OAuth2 required
+      // oauth required
+      await setOAuthToObject(
+        localVarHeaderParameter,
+        'OAuth2',
+        [
+          'copy-destination-jobs.*',
+          'copy-destination-jobs.read',
+          'copy-destination-jobs.write',
+        ],
+        configuration
+      );
+
+      setSearchParams(localVarUrlObj, localVarQueryParameter);
+      let headersFromBaseOptions = baseOptions?.headers ?? {};
+      localVarRequestOptions.headers = {
+        ...localVarHeaderParameter,
+        ...headersFromBaseOptions,
+        ...options.headers,
+      };
+
+      return {
+        url: toPathString(localVarUrlObj),
+        options: localVarRequestOptions,
+      };
+    },
+    /**
+     * Get `copy-destination-jobs`. **Preview:** This is a preview API and is subject to change.
+     * @param {string} [pageCursor] The cursor for the next page of items.
+     * @param {number} [pageSize] The number of items to return.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    getCopyDestinationJobs: async (
+      pageCursor?: string,
+      pageSize?: number,
+      options: AxiosRequestConfig = {}
+    ): Promise<RequestArgs> => {
+      const localVarPath = `/copy-destination-jobs`;
+      // use dummy base URL string because the URL constructor only accepts absolute URLs.
+      const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+      let baseOptions;
+      if (configuration) {
+        baseOptions = configuration.baseOptions;
+      }
+
+      const localVarRequestOptions = {
+        method: 'GET',
+        ...baseOptions,
+        ...options,
+      };
+      const localVarHeaderParameter = {} as any;
+      const localVarQueryParameter = {} as any;
+
+      // authentication OAuth2 required
+      // oauth required
+      await setOAuthToObject(
+        localVarHeaderParameter,
+        'OAuth2',
+        ['copy-destination-jobs.*', 'copy-destination-jobs.read'],
+        configuration
+      );
+
+      if (pageCursor !== undefined) {
+        localVarQueryParameter['page[cursor]'] = pageCursor;
+      }
+
+      if (pageSize !== undefined) {
+        localVarQueryParameter['page[size]'] = pageSize;
+      }
+
+      setSearchParams(localVarUrlObj, localVarQueryParameter);
+      let headersFromBaseOptions = baseOptions?.headers ?? {};
+      localVarRequestOptions.headers = {
+        ...localVarHeaderParameter,
+        ...headersFromBaseOptions,
+        ...options.headers,
+      };
+
+      return {
+        url: toPathString(localVarUrlObj),
+        options: localVarRequestOptions,
+      };
+    },
+    /**
+     * Get `copy-destinations`. **Preview:** This is a preview API and is subject to change.
+     * @param {string} [pageCursor] The cursor for the next page of items.
+     * @param {number} [pageSize] The number of items to return.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    getCopyDestinations: async (
+      pageCursor?: string,
+      pageSize?: number,
+      options: AxiosRequestConfig = {}
+    ): Promise<RequestArgs> => {
+      const localVarPath = `/copy-destinations`;
+      // use dummy base URL string because the URL constructor only accepts absolute URLs.
+      const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+      let baseOptions;
+      if (configuration) {
+        baseOptions = configuration.baseOptions;
+      }
+
+      const localVarRequestOptions = {
+        method: 'GET',
+        ...baseOptions,
+        ...options,
+      };
+      const localVarHeaderParameter = {} as any;
+      const localVarQueryParameter = {} as any;
+
+      // authentication OAuth2 required
+      // oauth required
+      await setOAuthToObject(
+        localVarHeaderParameter,
+        'OAuth2',
+        ['copy-destinations.*', 'copy-destinations.read'],
+        configuration
+      );
+
+      if (pageCursor !== undefined) {
+        localVarQueryParameter['page[cursor]'] = pageCursor;
+      }
+
+      if (pageSize !== undefined) {
+        localVarQueryParameter['page[size]'] = pageSize;
+      }
+
+      setSearchParams(localVarUrlObj, localVarQueryParameter);
+      let headersFromBaseOptions = baseOptions?.headers ?? {};
+      localVarRequestOptions.headers = {
+        ...localVarHeaderParameter,
+        ...headersFromBaseOptions,
+        ...options.headers,
+      };
+
+      return {
+        url: toPathString(localVarUrlObj),
+        options: localVarRequestOptions,
+      };
+    },
+    /**
+     * Get a `copy-source-job` by ID. `result` is present when the job has succeeded, and `errors` when it has failed. **Preview:** This is a preview API and is subject to change.
+     * @param {string} id The &#x60;copy-source-job&#x60; ID.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    getCopySourceJob: async (
+      id: string,
+      options: AxiosRequestConfig = {}
+    ): Promise<RequestArgs> => {
+      // verify required parameter 'id' is not null or undefined
+      assertParamExists('getCopySourceJob', 'id', id);
+      const localVarPath = `/copy-source-jobs/{id}`.replace(
+        `{${'id'}}`,
+        encodeURIComponent(String(id))
+      );
+      // use dummy base URL string because the URL constructor only accepts absolute URLs.
+      const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+      let baseOptions;
+      if (configuration) {
+        baseOptions = configuration.baseOptions;
+      }
+
+      const localVarRequestOptions = {
+        method: 'GET',
+        ...baseOptions,
+        ...options,
+      };
+      const localVarHeaderParameter = {} as any;
+      const localVarQueryParameter = {} as any;
+
+      // authentication OAuth2 required
+      // oauth required
+      await setOAuthToObject(
+        localVarHeaderParameter,
+        'OAuth2',
+        ['copy-source-jobs.*', 'copy-source-jobs.read'],
+        configuration
+      );
+
+      setSearchParams(localVarUrlObj, localVarQueryParameter);
+      let headersFromBaseOptions = baseOptions?.headers ?? {};
+      localVarRequestOptions.headers = {
+        ...localVarHeaderParameter,
+        ...headersFromBaseOptions,
+        ...options.headers,
+      };
+
+      return {
+        url: toPathString(localVarUrlObj),
+        options: localVarRequestOptions,
+      };
+    },
+    /**
+     * Get `copy-source-jobs`. **Preview:** This is a preview API and is subject to change.
+     * @param {string} [pageCursor] The cursor for the next page of items.
+     * @param {number} [pageSize] The number of items to return.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    getCopySourceJobs: async (
+      pageCursor?: string,
+      pageSize?: number,
+      options: AxiosRequestConfig = {}
+    ): Promise<RequestArgs> => {
+      const localVarPath = `/copy-source-jobs`;
+      // use dummy base URL string because the URL constructor only accepts absolute URLs.
+      const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+      let baseOptions;
+      if (configuration) {
+        baseOptions = configuration.baseOptions;
+      }
+
+      const localVarRequestOptions = {
+        method: 'GET',
+        ...baseOptions,
+        ...options,
+      };
+      const localVarHeaderParameter = {} as any;
+      const localVarQueryParameter = {} as any;
+
+      // authentication OAuth2 required
+      // oauth required
+      await setOAuthToObject(
+        localVarHeaderParameter,
+        'OAuth2',
+        ['copy-source-jobs.*', 'copy-source-jobs.read'],
+        configuration
+      );
+
+      if (pageCursor !== undefined) {
+        localVarQueryParameter['page[cursor]'] = pageCursor;
+      }
+
+      if (pageSize !== undefined) {
+        localVarQueryParameter['page[size]'] = pageSize;
+      }
+
+      setSearchParams(localVarUrlObj, localVarQueryParameter);
+      let headersFromBaseOptions = baseOptions?.headers ?? {};
+      localVarRequestOptions.headers = {
+        ...localVarHeaderParameter,
+        ...headersFromBaseOptions,
+        ...options.headers,
+      };
+
+      return {
+        url: toPathString(localVarUrlObj),
+        options: localVarRequestOptions,
+      };
+    },
+    /**
+     * Update a `copy-destination`. The host URL and client ID can\'t be changed. **Preview:** This is a preview API and is subject to change.
+     * @param {string} id The &#x60;copy-destination&#x60; ID.
+     * @param {UpdateCopyDestinationRequest} updateCopyDestinationRequest
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    updateCopyDestination: async (
+      id: string,
+      updateCopyDestinationRequest: UpdateCopyDestinationRequest,
+      options: AxiosRequestConfig = {}
+    ): Promise<RequestArgs> => {
+      // verify required parameter 'id' is not null or undefined
+      assertParamExists('updateCopyDestination', 'id', id);
+      // verify required parameter 'updateCopyDestinationRequest' is not null or undefined
+      assertParamExists(
+        'updateCopyDestination',
+        'updateCopyDestinationRequest',
+        updateCopyDestinationRequest
+      );
+      const localVarPath = `/copy-destinations/{id}`.replace(
+        `{${'id'}}`,
+        encodeURIComponent(String(id))
+      );
+      // use dummy base URL string because the URL constructor only accepts absolute URLs.
+      const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+      let baseOptions;
+      if (configuration) {
+        baseOptions = configuration.baseOptions;
+      }
+
+      const localVarRequestOptions = {
+        method: 'PATCH',
+        ...baseOptions,
+        ...options,
+      };
+      const localVarHeaderParameter = {} as any;
+      const localVarQueryParameter = {} as any;
+
+      // authentication OAuth2 required
+      // oauth required
+      await setOAuthToObject(
+        localVarHeaderParameter,
+        'OAuth2',
+        ['copy-destinations.*', 'copy-destinations.write'],
+        configuration
+      );
+
+      localVarHeaderParameter['Content-Type'] = 'application/vnd.api+json';
+
+      setSearchParams(localVarUrlObj, localVarQueryParameter);
+      let headersFromBaseOptions = baseOptions?.headers ?? {};
+      localVarRequestOptions.headers = {
+        ...localVarHeaderParameter,
+        ...headersFromBaseOptions,
+        ...options.headers,
+      };
+      localVarRequestOptions.data = serializeDataIfNeeded(
+        updateCopyDestinationRequest,
+        localVarRequestOptions,
+        configuration
+      );
+
+      return {
+        url: toPathString(localVarUrlObj),
+        options: localVarRequestOptions,
+      };
+    },
+    /**
+     * Update a `copy-destination-job`. Set `stage` to `uploaded` once every file is uploaded to start the import. Only a job in the `receiving` stage can be moved to `uploaded`, and every file the job expects must be uploaded; otherwise the request fails with a `FailedPrecondition` error that describes why. If a retry fails because of the job\'s stage, the earlier request may have succeeded, so get the job and check its `stage`. A 503 means the import couldn\'t be started yet; retry the request. **Preview:** This is a preview API and is subject to change.
+     * @param {string} id The &#x60;copy-destination-job&#x60; ID.
+     * @param {UpdateCopyDestinationJobRequest} updateCopyDestinationJobRequest
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    updateCopyDestinationJob: async (
+      id: string,
+      updateCopyDestinationJobRequest: UpdateCopyDestinationJobRequest,
+      options: AxiosRequestConfig = {}
+    ): Promise<RequestArgs> => {
+      // verify required parameter 'id' is not null or undefined
+      assertParamExists('updateCopyDestinationJob', 'id', id);
+      // verify required parameter 'updateCopyDestinationJobRequest' is not null or undefined
+      assertParamExists(
+        'updateCopyDestinationJob',
+        'updateCopyDestinationJobRequest',
+        updateCopyDestinationJobRequest
+      );
+      const localVarPath = `/copy-destination-jobs/{id}`.replace(
+        `{${'id'}}`,
+        encodeURIComponent(String(id))
+      );
+      // use dummy base URL string because the URL constructor only accepts absolute URLs.
+      const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+      let baseOptions;
+      if (configuration) {
+        baseOptions = configuration.baseOptions;
+      }
+
+      const localVarRequestOptions = {
+        method: 'PATCH',
+        ...baseOptions,
+        ...options,
+      };
+      const localVarHeaderParameter = {} as any;
+      const localVarQueryParameter = {} as any;
+
+      // authentication OAuth2 required
+      // oauth required
+      await setOAuthToObject(
+        localVarHeaderParameter,
+        'OAuth2',
+        ['copy-destination-jobs.*', 'copy-destination-jobs.write'],
+        configuration
+      );
+
+      localVarHeaderParameter['Content-Type'] = 'application/vnd.api+json';
+
+      setSearchParams(localVarUrlObj, localVarQueryParameter);
+      let headersFromBaseOptions = baseOptions?.headers ?? {};
+      localVarRequestOptions.headers = {
+        ...localVarHeaderParameter,
+        ...headersFromBaseOptions,
+        ...options.headers,
+      };
+      localVarRequestOptions.data = serializeDataIfNeeded(
+        updateCopyDestinationJobRequest,
+        localVarRequestOptions,
+        configuration
+      );
+
+      return {
+        url: toPathString(localVarUrlObj),
+        options: localVarRequestOptions,
+      };
+    },
+  };
+};
+
+/**
+ * CopyDataApi - functional programming interface
+ * @export
+ */
+export const CopyDataApiFp = function (configuration?: Configuration) {
+  const localVarAxiosParamCreator = CopyDataApiAxiosParamCreator(configuration);
+  return {
+    /**
+     * Create a `copy-destination`, the platform and OAuth2 application this account copies to. A token is requested from the destination before the `copy-destination` is saved, so a request fails if the destination rejects the client ID or can\'t be reached. **Preview:** This is a preview API and is subject to change.
+     * @param {CreateCopyDestinationRequest} createCopyDestinationRequest
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    async createCopyDestination(
+      createCopyDestinationRequest: CreateCopyDestinationRequest,
+      options?: AxiosRequestConfig
+    ): Promise<
+      (
+        axios?: AxiosInstance,
+        basePath?: string
+      ) => AxiosPromise<CopyDestination>
+    > {
+      const localVarAxiosArgs =
+        await localVarAxiosParamCreator.createCopyDestination(
+          createCopyDestinationRequest,
+          options
+        );
+      return createRequestFunction(
+        localVarAxiosArgs,
+        globalAxios,
+        BASE_PATH,
+        configuration
+      );
+    },
+    /**
+     * Create a `copy-destination-job` to track an incoming copy into this account. The request is idempotent on `sourceJobId`: if a job already exists for that `sourceJobId` in this account, the existing job is returned unchanged with `202 Accepted`, even if its `job` differs or it has already succeeded or failed. Poll the returned `copy-destination-job`, whose `self` link is also returned in the `content-location` header, until its status is `succeeded` or `failed`. `GET /copy-destination-jobs/{id}` accepts `copy-destination-jobs.write` as well as `copy-destination-jobs.read`. **Preview:** This is a preview API and is subject to change.
+     * @param {CreateCopyDestinationJobRequest} createCopyDestinationJobRequest
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    async createCopyDestinationJob(
+      createCopyDestinationJobRequest: CreateCopyDestinationJobRequest,
+      options?: AxiosRequestConfig
+    ): Promise<
+      (
+        axios?: AxiosInstance,
+        basePath?: string
+      ) => AxiosPromise<CopyDestinationJob>
+    > {
+      const localVarAxiosArgs =
+        await localVarAxiosParamCreator.createCopyDestinationJob(
+          createCopyDestinationJobRequest,
+          options
+        );
+      return createRequestFunction(
+        localVarAxiosArgs,
+        globalAxios,
+        BASE_PATH,
+        configuration
+      );
+    },
+    /**
+     * Create upload URLs for files of a `copy-destination-job`. Returns one `presigned-url` per requested file, in request order. Upload each file with an HTTP PUT to its `uri` before `expiresAt`, sending every header in `headers`. Request new URLs if one expires before its upload finishes. Only a job in the `receiving` stage accepts uploads; otherwise the request fails with a `FailedPrecondition` error. Retry a 503. **Preview:** This is a preview API and is subject to change.
+     * @param {string} id The &#x60;copy-destination-job&#x60; ID.
+     * @param {CreateCopyDestinationJobUploadUrlsRequest} createCopyDestinationJobUploadUrlsRequest
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    async createCopyDestinationJobUploadUrls(
+      id: string,
+      createCopyDestinationJobUploadUrlsRequest: CreateCopyDestinationJobUploadUrlsRequest,
+      options?: AxiosRequestConfig
+    ): Promise<
+      (
+        axios?: AxiosInstance,
+        basePath?: string
+      ) => AxiosPromise<CopyPresignedUrlList>
+    > {
+      const localVarAxiosArgs =
+        await localVarAxiosParamCreator.createCopyDestinationJobUploadUrls(
+          id,
+          createCopyDestinationJobUploadUrlsRequest,
+          options
+        );
+      return createRequestFunction(
+        localVarAxiosArgs,
+        globalAxios,
+        BASE_PATH,
+        configuration
+      );
+    },
+    /**
+     * Create a `copy-source-job` that copies data from this account to one of its `copy-destination`s. The job runs asynchronously. Poll the returned `copy-source-job`, whose `self` link is also returned in the `content-location` header, until its status is `succeeded` or `failed`. The copied data is created in the destination\'s account. Polling requires the `copy-source-jobs.read` or `copy-source-jobs.*` scope. A `scene` job requires `sceneId` and `copyDestinationId`. The scene isn\'t checked before the job is created, so a job for a scene that doesn\'t exist fails. A `copyDestinationId` that isn\'t one of this account\'s `copy-destination`s returns a 404. A 503 means the job was created but couldn\'t be started. The job is listed with a `failed` status, and retrying creates a new job. **Preview:** This is a preview API and is subject to change.
+     * @param {CreateCopySourceJobRequest} createCopySourceJobRequest
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    async createCopySourceJob(
+      createCopySourceJobRequest: CreateCopySourceJobRequest,
+      options?: AxiosRequestConfig
+    ): Promise<
+      (axios?: AxiosInstance, basePath?: string) => AxiosPromise<CopySourceJob>
+    > {
+      const localVarAxiosArgs =
+        await localVarAxiosParamCreator.createCopySourceJob(
+          createCopySourceJobRequest,
+          options
+        );
+      return createRequestFunction(
+        localVarAxiosArgs,
+        globalAxios,
+        BASE_PATH,
+        configuration
+      );
+    },
+    /**
+     * Delete a `copy-destination`. **Preview:** This is a preview API and is subject to change.
+     * @param {string} id The &#x60;copy-destination&#x60; ID.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    async deleteCopyDestination(
+      id: string,
+      options?: AxiosRequestConfig
+    ): Promise<
+      (axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>
+    > {
+      const localVarAxiosArgs =
+        await localVarAxiosParamCreator.deleteCopyDestination(id, options);
+      return createRequestFunction(
+        localVarAxiosArgs,
+        globalAxios,
+        BASE_PATH,
+        configuration
+      );
+    },
+    /**
+     * Get a `copy-destination` by ID. **Preview:** This is a preview API and is subject to change.
+     * @param {string} id The &#x60;copy-destination&#x60; ID.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    async getCopyDestination(
+      id: string,
+      options?: AxiosRequestConfig
+    ): Promise<
+      (
+        axios?: AxiosInstance,
+        basePath?: string
+      ) => AxiosPromise<CopyDestination>
+    > {
+      const localVarAxiosArgs =
+        await localVarAxiosParamCreator.getCopyDestination(id, options);
+      return createRequestFunction(
+        localVarAxiosArgs,
+        globalAxios,
+        BASE_PATH,
+        configuration
+      );
+    },
+    /**
+     * Get a `copy-destination-job` by ID. `errors` is present when the job has failed. **Preview:** This is a preview API and is subject to change.
+     * @param {string} id The &#x60;copy-destination-job&#x60; ID.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    async getCopyDestinationJob(
+      id: string,
+      options?: AxiosRequestConfig
+    ): Promise<
+      (
+        axios?: AxiosInstance,
+        basePath?: string
+      ) => AxiosPromise<CopyDestinationJob>
+    > {
+      const localVarAxiosArgs =
+        await localVarAxiosParamCreator.getCopyDestinationJob(id, options);
+      return createRequestFunction(
+        localVarAxiosArgs,
+        globalAxios,
+        BASE_PATH,
+        configuration
+      );
+    },
+    /**
+     * Get `copy-destination-jobs`. **Preview:** This is a preview API and is subject to change.
+     * @param {string} [pageCursor] The cursor for the next page of items.
+     * @param {number} [pageSize] The number of items to return.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    async getCopyDestinationJobs(
+      pageCursor?: string,
+      pageSize?: number,
+      options?: AxiosRequestConfig
+    ): Promise<
+      (
+        axios?: AxiosInstance,
+        basePath?: string
+      ) => AxiosPromise<CopyDestinationJobList>
+    > {
+      const localVarAxiosArgs =
+        await localVarAxiosParamCreator.getCopyDestinationJobs(
+          pageCursor,
+          pageSize,
+          options
+        );
+      return createRequestFunction(
+        localVarAxiosArgs,
+        globalAxios,
+        BASE_PATH,
+        configuration
+      );
+    },
+    /**
+     * Get `copy-destinations`. **Preview:** This is a preview API and is subject to change.
+     * @param {string} [pageCursor] The cursor for the next page of items.
+     * @param {number} [pageSize] The number of items to return.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    async getCopyDestinations(
+      pageCursor?: string,
+      pageSize?: number,
+      options?: AxiosRequestConfig
+    ): Promise<
+      (
+        axios?: AxiosInstance,
+        basePath?: string
+      ) => AxiosPromise<CopyDestinationList>
+    > {
+      const localVarAxiosArgs =
+        await localVarAxiosParamCreator.getCopyDestinations(
+          pageCursor,
+          pageSize,
+          options
+        );
+      return createRequestFunction(
+        localVarAxiosArgs,
+        globalAxios,
+        BASE_PATH,
+        configuration
+      );
+    },
+    /**
+     * Get a `copy-source-job` by ID. `result` is present when the job has succeeded, and `errors` when it has failed. **Preview:** This is a preview API and is subject to change.
+     * @param {string} id The &#x60;copy-source-job&#x60; ID.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    async getCopySourceJob(
+      id: string,
+      options?: AxiosRequestConfig
+    ): Promise<
+      (axios?: AxiosInstance, basePath?: string) => AxiosPromise<CopySourceJob>
+    > {
+      const localVarAxiosArgs =
+        await localVarAxiosParamCreator.getCopySourceJob(id, options);
+      return createRequestFunction(
+        localVarAxiosArgs,
+        globalAxios,
+        BASE_PATH,
+        configuration
+      );
+    },
+    /**
+     * Get `copy-source-jobs`. **Preview:** This is a preview API and is subject to change.
+     * @param {string} [pageCursor] The cursor for the next page of items.
+     * @param {number} [pageSize] The number of items to return.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    async getCopySourceJobs(
+      pageCursor?: string,
+      pageSize?: number,
+      options?: AxiosRequestConfig
+    ): Promise<
+      (
+        axios?: AxiosInstance,
+        basePath?: string
+      ) => AxiosPromise<CopySourceJobList>
+    > {
+      const localVarAxiosArgs =
+        await localVarAxiosParamCreator.getCopySourceJobs(
+          pageCursor,
+          pageSize,
+          options
+        );
+      return createRequestFunction(
+        localVarAxiosArgs,
+        globalAxios,
+        BASE_PATH,
+        configuration
+      );
+    },
+    /**
+     * Update a `copy-destination`. The host URL and client ID can\'t be changed. **Preview:** This is a preview API and is subject to change.
+     * @param {string} id The &#x60;copy-destination&#x60; ID.
+     * @param {UpdateCopyDestinationRequest} updateCopyDestinationRequest
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    async updateCopyDestination(
+      id: string,
+      updateCopyDestinationRequest: UpdateCopyDestinationRequest,
+      options?: AxiosRequestConfig
+    ): Promise<
+      (
+        axios?: AxiosInstance,
+        basePath?: string
+      ) => AxiosPromise<CopyDestination>
+    > {
+      const localVarAxiosArgs =
+        await localVarAxiosParamCreator.updateCopyDestination(
+          id,
+          updateCopyDestinationRequest,
+          options
+        );
+      return createRequestFunction(
+        localVarAxiosArgs,
+        globalAxios,
+        BASE_PATH,
+        configuration
+      );
+    },
+    /**
+     * Update a `copy-destination-job`. Set `stage` to `uploaded` once every file is uploaded to start the import. Only a job in the `receiving` stage can be moved to `uploaded`, and every file the job expects must be uploaded; otherwise the request fails with a `FailedPrecondition` error that describes why. If a retry fails because of the job\'s stage, the earlier request may have succeeded, so get the job and check its `stage`. A 503 means the import couldn\'t be started yet; retry the request. **Preview:** This is a preview API and is subject to change.
+     * @param {string} id The &#x60;copy-destination-job&#x60; ID.
+     * @param {UpdateCopyDestinationJobRequest} updateCopyDestinationJobRequest
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    async updateCopyDestinationJob(
+      id: string,
+      updateCopyDestinationJobRequest: UpdateCopyDestinationJobRequest,
+      options?: AxiosRequestConfig
+    ): Promise<
+      (
+        axios?: AxiosInstance,
+        basePath?: string
+      ) => AxiosPromise<CopyDestinationJob>
+    > {
+      const localVarAxiosArgs =
+        await localVarAxiosParamCreator.updateCopyDestinationJob(
+          id,
+          updateCopyDestinationJobRequest,
+          options
+        );
+      return createRequestFunction(
+        localVarAxiosArgs,
+        globalAxios,
+        BASE_PATH,
+        configuration
+      );
+    },
+  };
+};
+
+/**
+ * CopyDataApi - factory interface
+ * @export
+ */
+export const CopyDataApiFactory = function (
+  configuration?: Configuration,
+  basePath?: string,
+  axios?: AxiosInstance
+) {
+  const localVarFp = CopyDataApiFp(configuration);
+  return {
+    /**
+     * Create a `copy-destination`, the platform and OAuth2 application this account copies to. A token is requested from the destination before the `copy-destination` is saved, so a request fails if the destination rejects the client ID or can\'t be reached. **Preview:** This is a preview API and is subject to change.
+     * @param {CreateCopyDestinationRequest} createCopyDestinationRequest
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    createCopyDestination(
+      createCopyDestinationRequest: CreateCopyDestinationRequest,
+      options?: any
+    ): AxiosPromise<CopyDestination> {
+      return localVarFp
+        .createCopyDestination(createCopyDestinationRequest, options)
+        .then((request) => request(axios, basePath));
+    },
+    /**
+     * Create a `copy-destination-job` to track an incoming copy into this account. The request is idempotent on `sourceJobId`: if a job already exists for that `sourceJobId` in this account, the existing job is returned unchanged with `202 Accepted`, even if its `job` differs or it has already succeeded or failed. Poll the returned `copy-destination-job`, whose `self` link is also returned in the `content-location` header, until its status is `succeeded` or `failed`. `GET /copy-destination-jobs/{id}` accepts `copy-destination-jobs.write` as well as `copy-destination-jobs.read`. **Preview:** This is a preview API and is subject to change.
+     * @param {CreateCopyDestinationJobRequest} createCopyDestinationJobRequest
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    createCopyDestinationJob(
+      createCopyDestinationJobRequest: CreateCopyDestinationJobRequest,
+      options?: any
+    ): AxiosPromise<CopyDestinationJob> {
+      return localVarFp
+        .createCopyDestinationJob(createCopyDestinationJobRequest, options)
+        .then((request) => request(axios, basePath));
+    },
+    /**
+     * Create upload URLs for files of a `copy-destination-job`. Returns one `presigned-url` per requested file, in request order. Upload each file with an HTTP PUT to its `uri` before `expiresAt`, sending every header in `headers`. Request new URLs if one expires before its upload finishes. Only a job in the `receiving` stage accepts uploads; otherwise the request fails with a `FailedPrecondition` error. Retry a 503. **Preview:** This is a preview API and is subject to change.
+     * @param {string} id The &#x60;copy-destination-job&#x60; ID.
+     * @param {CreateCopyDestinationJobUploadUrlsRequest} createCopyDestinationJobUploadUrlsRequest
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    createCopyDestinationJobUploadUrls(
+      id: string,
+      createCopyDestinationJobUploadUrlsRequest: CreateCopyDestinationJobUploadUrlsRequest,
+      options?: any
+    ): AxiosPromise<CopyPresignedUrlList> {
+      return localVarFp
+        .createCopyDestinationJobUploadUrls(
+          id,
+          createCopyDestinationJobUploadUrlsRequest,
+          options
+        )
+        .then((request) => request(axios, basePath));
+    },
+    /**
+     * Create a `copy-source-job` that copies data from this account to one of its `copy-destination`s. The job runs asynchronously. Poll the returned `copy-source-job`, whose `self` link is also returned in the `content-location` header, until its status is `succeeded` or `failed`. The copied data is created in the destination\'s account. Polling requires the `copy-source-jobs.read` or `copy-source-jobs.*` scope. A `scene` job requires `sceneId` and `copyDestinationId`. The scene isn\'t checked before the job is created, so a job for a scene that doesn\'t exist fails. A `copyDestinationId` that isn\'t one of this account\'s `copy-destination`s returns a 404. A 503 means the job was created but couldn\'t be started. The job is listed with a `failed` status, and retrying creates a new job. **Preview:** This is a preview API and is subject to change.
+     * @param {CreateCopySourceJobRequest} createCopySourceJobRequest
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    createCopySourceJob(
+      createCopySourceJobRequest: CreateCopySourceJobRequest,
+      options?: any
+    ): AxiosPromise<CopySourceJob> {
+      return localVarFp
+        .createCopySourceJob(createCopySourceJobRequest, options)
+        .then((request) => request(axios, basePath));
+    },
+    /**
+     * Delete a `copy-destination`. **Preview:** This is a preview API and is subject to change.
+     * @param {string} id The &#x60;copy-destination&#x60; ID.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    deleteCopyDestination(id: string, options?: any): AxiosPromise<void> {
+      return localVarFp
+        .deleteCopyDestination(id, options)
+        .then((request) => request(axios, basePath));
+    },
+    /**
+     * Get a `copy-destination` by ID. **Preview:** This is a preview API and is subject to change.
+     * @param {string} id The &#x60;copy-destination&#x60; ID.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    getCopyDestination(
+      id: string,
+      options?: any
+    ): AxiosPromise<CopyDestination> {
+      return localVarFp
+        .getCopyDestination(id, options)
+        .then((request) => request(axios, basePath));
+    },
+    /**
+     * Get a `copy-destination-job` by ID. `errors` is present when the job has failed. **Preview:** This is a preview API and is subject to change.
+     * @param {string} id The &#x60;copy-destination-job&#x60; ID.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    getCopyDestinationJob(
+      id: string,
+      options?: any
+    ): AxiosPromise<CopyDestinationJob> {
+      return localVarFp
+        .getCopyDestinationJob(id, options)
+        .then((request) => request(axios, basePath));
+    },
+    /**
+     * Get `copy-destination-jobs`. **Preview:** This is a preview API and is subject to change.
+     * @param {string} [pageCursor] The cursor for the next page of items.
+     * @param {number} [pageSize] The number of items to return.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    getCopyDestinationJobs(
+      pageCursor?: string,
+      pageSize?: number,
+      options?: any
+    ): AxiosPromise<CopyDestinationJobList> {
+      return localVarFp
+        .getCopyDestinationJobs(pageCursor, pageSize, options)
+        .then((request) => request(axios, basePath));
+    },
+    /**
+     * Get `copy-destinations`. **Preview:** This is a preview API and is subject to change.
+     * @param {string} [pageCursor] The cursor for the next page of items.
+     * @param {number} [pageSize] The number of items to return.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    getCopyDestinations(
+      pageCursor?: string,
+      pageSize?: number,
+      options?: any
+    ): AxiosPromise<CopyDestinationList> {
+      return localVarFp
+        .getCopyDestinations(pageCursor, pageSize, options)
+        .then((request) => request(axios, basePath));
+    },
+    /**
+     * Get a `copy-source-job` by ID. `result` is present when the job has succeeded, and `errors` when it has failed. **Preview:** This is a preview API and is subject to change.
+     * @param {string} id The &#x60;copy-source-job&#x60; ID.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    getCopySourceJob(id: string, options?: any): AxiosPromise<CopySourceJob> {
+      return localVarFp
+        .getCopySourceJob(id, options)
+        .then((request) => request(axios, basePath));
+    },
+    /**
+     * Get `copy-source-jobs`. **Preview:** This is a preview API and is subject to change.
+     * @param {string} [pageCursor] The cursor for the next page of items.
+     * @param {number} [pageSize] The number of items to return.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    getCopySourceJobs(
+      pageCursor?: string,
+      pageSize?: number,
+      options?: any
+    ): AxiosPromise<CopySourceJobList> {
+      return localVarFp
+        .getCopySourceJobs(pageCursor, pageSize, options)
+        .then((request) => request(axios, basePath));
+    },
+    /**
+     * Update a `copy-destination`. The host URL and client ID can\'t be changed. **Preview:** This is a preview API and is subject to change.
+     * @param {string} id The &#x60;copy-destination&#x60; ID.
+     * @param {UpdateCopyDestinationRequest} updateCopyDestinationRequest
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    updateCopyDestination(
+      id: string,
+      updateCopyDestinationRequest: UpdateCopyDestinationRequest,
+      options?: any
+    ): AxiosPromise<CopyDestination> {
+      return localVarFp
+        .updateCopyDestination(id, updateCopyDestinationRequest, options)
+        .then((request) => request(axios, basePath));
+    },
+    /**
+     * Update a `copy-destination-job`. Set `stage` to `uploaded` once every file is uploaded to start the import. Only a job in the `receiving` stage can be moved to `uploaded`, and every file the job expects must be uploaded; otherwise the request fails with a `FailedPrecondition` error that describes why. If a retry fails because of the job\'s stage, the earlier request may have succeeded, so get the job and check its `stage`. A 503 means the import couldn\'t be started yet; retry the request. **Preview:** This is a preview API and is subject to change.
+     * @param {string} id The &#x60;copy-destination-job&#x60; ID.
+     * @param {UpdateCopyDestinationJobRequest} updateCopyDestinationJobRequest
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    updateCopyDestinationJob(
+      id: string,
+      updateCopyDestinationJobRequest: UpdateCopyDestinationJobRequest,
+      options?: any
+    ): AxiosPromise<CopyDestinationJob> {
+      return localVarFp
+        .updateCopyDestinationJob(id, updateCopyDestinationJobRequest, options)
+        .then((request) => request(axios, basePath));
+    },
+  };
+};
+
+/**
+ * Request parameters for createCopyDestination operation in CopyDataApi.
+ * @export
+ * @interface CopyDataApiCreateCopyDestinationRequest
+ */
+export interface CopyDataApiCreateCopyDestinationRequest {
+  /**
+   *
+   * @type {CreateCopyDestinationRequest}
+   * @memberof CopyDataApiCreateCopyDestination
+   */
+  readonly createCopyDestinationRequest: CreateCopyDestinationRequest;
+}
+
+/**
+ * Request parameters for createCopyDestinationJob operation in CopyDataApi.
+ * @export
+ * @interface CopyDataApiCreateCopyDestinationJobRequest
+ */
+export interface CopyDataApiCreateCopyDestinationJobRequest {
+  /**
+   *
+   * @type {CreateCopyDestinationJobRequest}
+   * @memberof CopyDataApiCreateCopyDestinationJob
+   */
+  readonly createCopyDestinationJobRequest: CreateCopyDestinationJobRequest;
+}
+
+/**
+ * Request parameters for createCopyDestinationJobUploadUrls operation in CopyDataApi.
+ * @export
+ * @interface CopyDataApiCreateCopyDestinationJobUploadUrlsRequest
+ */
+export interface CopyDataApiCreateCopyDestinationJobUploadUrlsRequest {
+  /**
+   * The &#x60;copy-destination-job&#x60; ID.
+   * @type {string}
+   * @memberof CopyDataApiCreateCopyDestinationJobUploadUrls
+   */
+  readonly id: string;
+
+  /**
+   *
+   * @type {CreateCopyDestinationJobUploadUrlsRequest}
+   * @memberof CopyDataApiCreateCopyDestinationJobUploadUrls
+   */
+  readonly createCopyDestinationJobUploadUrlsRequest: CreateCopyDestinationJobUploadUrlsRequest;
+}
+
+/**
+ * Request parameters for createCopySourceJob operation in CopyDataApi.
+ * @export
+ * @interface CopyDataApiCreateCopySourceJobRequest
+ */
+export interface CopyDataApiCreateCopySourceJobRequest {
+  /**
+   *
+   * @type {CreateCopySourceJobRequest}
+   * @memberof CopyDataApiCreateCopySourceJob
+   */
+  readonly createCopySourceJobRequest: CreateCopySourceJobRequest;
+}
+
+/**
+ * Request parameters for deleteCopyDestination operation in CopyDataApi.
+ * @export
+ * @interface CopyDataApiDeleteCopyDestinationRequest
+ */
+export interface CopyDataApiDeleteCopyDestinationRequest {
+  /**
+   * The &#x60;copy-destination&#x60; ID.
+   * @type {string}
+   * @memberof CopyDataApiDeleteCopyDestination
+   */
+  readonly id: string;
+}
+
+/**
+ * Request parameters for getCopyDestination operation in CopyDataApi.
+ * @export
+ * @interface CopyDataApiGetCopyDestinationRequest
+ */
+export interface CopyDataApiGetCopyDestinationRequest {
+  /**
+   * The &#x60;copy-destination&#x60; ID.
+   * @type {string}
+   * @memberof CopyDataApiGetCopyDestination
+   */
+  readonly id: string;
+}
+
+/**
+ * Request parameters for getCopyDestinationJob operation in CopyDataApi.
+ * @export
+ * @interface CopyDataApiGetCopyDestinationJobRequest
+ */
+export interface CopyDataApiGetCopyDestinationJobRequest {
+  /**
+   * The &#x60;copy-destination-job&#x60; ID.
+   * @type {string}
+   * @memberof CopyDataApiGetCopyDestinationJob
+   */
+  readonly id: string;
+}
+
+/**
+ * Request parameters for getCopyDestinationJobs operation in CopyDataApi.
+ * @export
+ * @interface CopyDataApiGetCopyDestinationJobsRequest
+ */
+export interface CopyDataApiGetCopyDestinationJobsRequest {
+  /**
+   * The cursor for the next page of items.
+   * @type {string}
+   * @memberof CopyDataApiGetCopyDestinationJobs
+   */
+  readonly pageCursor?: string;
+
+  /**
+   * The number of items to return.
+   * @type {number}
+   * @memberof CopyDataApiGetCopyDestinationJobs
+   */
+  readonly pageSize?: number;
+}
+
+/**
+ * Request parameters for getCopyDestinations operation in CopyDataApi.
+ * @export
+ * @interface CopyDataApiGetCopyDestinationsRequest
+ */
+export interface CopyDataApiGetCopyDestinationsRequest {
+  /**
+   * The cursor for the next page of items.
+   * @type {string}
+   * @memberof CopyDataApiGetCopyDestinations
+   */
+  readonly pageCursor?: string;
+
+  /**
+   * The number of items to return.
+   * @type {number}
+   * @memberof CopyDataApiGetCopyDestinations
+   */
+  readonly pageSize?: number;
+}
+
+/**
+ * Request parameters for getCopySourceJob operation in CopyDataApi.
+ * @export
+ * @interface CopyDataApiGetCopySourceJobRequest
+ */
+export interface CopyDataApiGetCopySourceJobRequest {
+  /**
+   * The &#x60;copy-source-job&#x60; ID.
+   * @type {string}
+   * @memberof CopyDataApiGetCopySourceJob
+   */
+  readonly id: string;
+}
+
+/**
+ * Request parameters for getCopySourceJobs operation in CopyDataApi.
+ * @export
+ * @interface CopyDataApiGetCopySourceJobsRequest
+ */
+export interface CopyDataApiGetCopySourceJobsRequest {
+  /**
+   * The cursor for the next page of items.
+   * @type {string}
+   * @memberof CopyDataApiGetCopySourceJobs
+   */
+  readonly pageCursor?: string;
+
+  /**
+   * The number of items to return.
+   * @type {number}
+   * @memberof CopyDataApiGetCopySourceJobs
+   */
+  readonly pageSize?: number;
+}
+
+/**
+ * Request parameters for updateCopyDestination operation in CopyDataApi.
+ * @export
+ * @interface CopyDataApiUpdateCopyDestinationRequest
+ */
+export interface CopyDataApiUpdateCopyDestinationRequest {
+  /**
+   * The &#x60;copy-destination&#x60; ID.
+   * @type {string}
+   * @memberof CopyDataApiUpdateCopyDestination
+   */
+  readonly id: string;
+
+  /**
+   *
+   * @type {UpdateCopyDestinationRequest}
+   * @memberof CopyDataApiUpdateCopyDestination
+   */
+  readonly updateCopyDestinationRequest: UpdateCopyDestinationRequest;
+}
+
+/**
+ * Request parameters for updateCopyDestinationJob operation in CopyDataApi.
+ * @export
+ * @interface CopyDataApiUpdateCopyDestinationJobRequest
+ */
+export interface CopyDataApiUpdateCopyDestinationJobRequest {
+  /**
+   * The &#x60;copy-destination-job&#x60; ID.
+   * @type {string}
+   * @memberof CopyDataApiUpdateCopyDestinationJob
+   */
+  readonly id: string;
+
+  /**
+   *
+   * @type {UpdateCopyDestinationJobRequest}
+   * @memberof CopyDataApiUpdateCopyDestinationJob
+   */
+  readonly updateCopyDestinationJobRequest: UpdateCopyDestinationJobRequest;
+}
+
+/**
+ * CopyDataApi - object-oriented interface
+ * @export
+ * @class CopyDataApi
+ * @extends {BaseAPI}
+ */
+export class CopyDataApi extends BaseAPI {
+  /**
+   * Create a `copy-destination`, the platform and OAuth2 application this account copies to. A token is requested from the destination before the `copy-destination` is saved, so a request fails if the destination rejects the client ID or can\'t be reached. **Preview:** This is a preview API and is subject to change.
+   * @param {CopyDataApiCreateCopyDestinationRequest} requestParameters Request parameters.
+   * @param {*} [options] Override http request option.
+   * @throws {RequiredError}
+   * @memberof CopyDataApi
+   */
+  public createCopyDestination(
+    requestParameters: CopyDataApiCreateCopyDestinationRequest,
+    options?: AxiosRequestConfig
+  ) {
+    return CopyDataApiFp(this.configuration)
+      .createCopyDestination(
+        requestParameters.createCopyDestinationRequest,
+        options
+      )
+      .then((request) => request(this.axios, this.basePath));
+  }
+
+  /**
+   * Create a `copy-destination-job` to track an incoming copy into this account. The request is idempotent on `sourceJobId`: if a job already exists for that `sourceJobId` in this account, the existing job is returned unchanged with `202 Accepted`, even if its `job` differs or it has already succeeded or failed. Poll the returned `copy-destination-job`, whose `self` link is also returned in the `content-location` header, until its status is `succeeded` or `failed`. `GET /copy-destination-jobs/{id}` accepts `copy-destination-jobs.write` as well as `copy-destination-jobs.read`. **Preview:** This is a preview API and is subject to change.
+   * @param {CopyDataApiCreateCopyDestinationJobRequest} requestParameters Request parameters.
+   * @param {*} [options] Override http request option.
+   * @throws {RequiredError}
+   * @memberof CopyDataApi
+   */
+  public createCopyDestinationJob(
+    requestParameters: CopyDataApiCreateCopyDestinationJobRequest,
+    options?: AxiosRequestConfig
+  ) {
+    return CopyDataApiFp(this.configuration)
+      .createCopyDestinationJob(
+        requestParameters.createCopyDestinationJobRequest,
+        options
+      )
+      .then((request) => request(this.axios, this.basePath));
+  }
+
+  /**
+   * Create upload URLs for files of a `copy-destination-job`. Returns one `presigned-url` per requested file, in request order. Upload each file with an HTTP PUT to its `uri` before `expiresAt`, sending every header in `headers`. Request new URLs if one expires before its upload finishes. Only a job in the `receiving` stage accepts uploads; otherwise the request fails with a `FailedPrecondition` error. Retry a 503. **Preview:** This is a preview API and is subject to change.
+   * @param {CopyDataApiCreateCopyDestinationJobUploadUrlsRequest} requestParameters Request parameters.
+   * @param {*} [options] Override http request option.
+   * @throws {RequiredError}
+   * @memberof CopyDataApi
+   */
+  public createCopyDestinationJobUploadUrls(
+    requestParameters: CopyDataApiCreateCopyDestinationJobUploadUrlsRequest,
+    options?: AxiosRequestConfig
+  ) {
+    return CopyDataApiFp(this.configuration)
+      .createCopyDestinationJobUploadUrls(
+        requestParameters.id,
+        requestParameters.createCopyDestinationJobUploadUrlsRequest,
+        options
+      )
+      .then((request) => request(this.axios, this.basePath));
+  }
+
+  /**
+   * Create a `copy-source-job` that copies data from this account to one of its `copy-destination`s. The job runs asynchronously. Poll the returned `copy-source-job`, whose `self` link is also returned in the `content-location` header, until its status is `succeeded` or `failed`. The copied data is created in the destination\'s account. Polling requires the `copy-source-jobs.read` or `copy-source-jobs.*` scope. A `scene` job requires `sceneId` and `copyDestinationId`. The scene isn\'t checked before the job is created, so a job for a scene that doesn\'t exist fails. A `copyDestinationId` that isn\'t one of this account\'s `copy-destination`s returns a 404. A 503 means the job was created but couldn\'t be started. The job is listed with a `failed` status, and retrying creates a new job. **Preview:** This is a preview API and is subject to change.
+   * @param {CopyDataApiCreateCopySourceJobRequest} requestParameters Request parameters.
+   * @param {*} [options] Override http request option.
+   * @throws {RequiredError}
+   * @memberof CopyDataApi
+   */
+  public createCopySourceJob(
+    requestParameters: CopyDataApiCreateCopySourceJobRequest,
+    options?: AxiosRequestConfig
+  ) {
+    return CopyDataApiFp(this.configuration)
+      .createCopySourceJob(
+        requestParameters.createCopySourceJobRequest,
+        options
+      )
+      .then((request) => request(this.axios, this.basePath));
+  }
+
+  /**
+   * Delete a `copy-destination`. **Preview:** This is a preview API and is subject to change.
+   * @param {CopyDataApiDeleteCopyDestinationRequest} requestParameters Request parameters.
+   * @param {*} [options] Override http request option.
+   * @throws {RequiredError}
+   * @memberof CopyDataApi
+   */
+  public deleteCopyDestination(
+    requestParameters: CopyDataApiDeleteCopyDestinationRequest,
+    options?: AxiosRequestConfig
+  ) {
+    return CopyDataApiFp(this.configuration)
+      .deleteCopyDestination(requestParameters.id, options)
+      .then((request) => request(this.axios, this.basePath));
+  }
+
+  /**
+   * Get a `copy-destination` by ID. **Preview:** This is a preview API and is subject to change.
+   * @param {CopyDataApiGetCopyDestinationRequest} requestParameters Request parameters.
+   * @param {*} [options] Override http request option.
+   * @throws {RequiredError}
+   * @memberof CopyDataApi
+   */
+  public getCopyDestination(
+    requestParameters: CopyDataApiGetCopyDestinationRequest,
+    options?: AxiosRequestConfig
+  ) {
+    return CopyDataApiFp(this.configuration)
+      .getCopyDestination(requestParameters.id, options)
+      .then((request) => request(this.axios, this.basePath));
+  }
+
+  /**
+   * Get a `copy-destination-job` by ID. `errors` is present when the job has failed. **Preview:** This is a preview API and is subject to change.
+   * @param {CopyDataApiGetCopyDestinationJobRequest} requestParameters Request parameters.
+   * @param {*} [options] Override http request option.
+   * @throws {RequiredError}
+   * @memberof CopyDataApi
+   */
+  public getCopyDestinationJob(
+    requestParameters: CopyDataApiGetCopyDestinationJobRequest,
+    options?: AxiosRequestConfig
+  ) {
+    return CopyDataApiFp(this.configuration)
+      .getCopyDestinationJob(requestParameters.id, options)
+      .then((request) => request(this.axios, this.basePath));
+  }
+
+  /**
+   * Get `copy-destination-jobs`. **Preview:** This is a preview API and is subject to change.
+   * @param {CopyDataApiGetCopyDestinationJobsRequest} requestParameters Request parameters.
+   * @param {*} [options] Override http request option.
+   * @throws {RequiredError}
+   * @memberof CopyDataApi
+   */
+  public getCopyDestinationJobs(
+    requestParameters: CopyDataApiGetCopyDestinationJobsRequest = {},
+    options?: AxiosRequestConfig
+  ) {
+    return CopyDataApiFp(this.configuration)
+      .getCopyDestinationJobs(
+        requestParameters.pageCursor,
+        requestParameters.pageSize,
+        options
+      )
+      .then((request) => request(this.axios, this.basePath));
+  }
+
+  /**
+   * Get `copy-destinations`. **Preview:** This is a preview API and is subject to change.
+   * @param {CopyDataApiGetCopyDestinationsRequest} requestParameters Request parameters.
+   * @param {*} [options] Override http request option.
+   * @throws {RequiredError}
+   * @memberof CopyDataApi
+   */
+  public getCopyDestinations(
+    requestParameters: CopyDataApiGetCopyDestinationsRequest = {},
+    options?: AxiosRequestConfig
+  ) {
+    return CopyDataApiFp(this.configuration)
+      .getCopyDestinations(
+        requestParameters.pageCursor,
+        requestParameters.pageSize,
+        options
+      )
+      .then((request) => request(this.axios, this.basePath));
+  }
+
+  /**
+   * Get a `copy-source-job` by ID. `result` is present when the job has succeeded, and `errors` when it has failed. **Preview:** This is a preview API and is subject to change.
+   * @param {CopyDataApiGetCopySourceJobRequest} requestParameters Request parameters.
+   * @param {*} [options] Override http request option.
+   * @throws {RequiredError}
+   * @memberof CopyDataApi
+   */
+  public getCopySourceJob(
+    requestParameters: CopyDataApiGetCopySourceJobRequest,
+    options?: AxiosRequestConfig
+  ) {
+    return CopyDataApiFp(this.configuration)
+      .getCopySourceJob(requestParameters.id, options)
+      .then((request) => request(this.axios, this.basePath));
+  }
+
+  /**
+   * Get `copy-source-jobs`. **Preview:** This is a preview API and is subject to change.
+   * @param {CopyDataApiGetCopySourceJobsRequest} requestParameters Request parameters.
+   * @param {*} [options] Override http request option.
+   * @throws {RequiredError}
+   * @memberof CopyDataApi
+   */
+  public getCopySourceJobs(
+    requestParameters: CopyDataApiGetCopySourceJobsRequest = {},
+    options?: AxiosRequestConfig
+  ) {
+    return CopyDataApiFp(this.configuration)
+      .getCopySourceJobs(
+        requestParameters.pageCursor,
+        requestParameters.pageSize,
+        options
+      )
+      .then((request) => request(this.axios, this.basePath));
+  }
+
+  /**
+   * Update a `copy-destination`. The host URL and client ID can\'t be changed. **Preview:** This is a preview API and is subject to change.
+   * @param {CopyDataApiUpdateCopyDestinationRequest} requestParameters Request parameters.
+   * @param {*} [options] Override http request option.
+   * @throws {RequiredError}
+   * @memberof CopyDataApi
+   */
+  public updateCopyDestination(
+    requestParameters: CopyDataApiUpdateCopyDestinationRequest,
+    options?: AxiosRequestConfig
+  ) {
+    return CopyDataApiFp(this.configuration)
+      .updateCopyDestination(
+        requestParameters.id,
+        requestParameters.updateCopyDestinationRequest,
+        options
+      )
+      .then((request) => request(this.axios, this.basePath));
+  }
+
+  /**
+   * Update a `copy-destination-job`. Set `stage` to `uploaded` once every file is uploaded to start the import. Only a job in the `receiving` stage can be moved to `uploaded`, and every file the job expects must be uploaded; otherwise the request fails with a `FailedPrecondition` error that describes why. If a retry fails because of the job\'s stage, the earlier request may have succeeded, so get the job and check its `stage`. A 503 means the import couldn\'t be started yet; retry the request. **Preview:** This is a preview API and is subject to change.
+   * @param {CopyDataApiUpdateCopyDestinationJobRequest} requestParameters Request parameters.
+   * @param {*} [options] Override http request option.
+   * @throws {RequiredError}
+   * @memberof CopyDataApi
+   */
+  public updateCopyDestinationJob(
+    requestParameters: CopyDataApiUpdateCopyDestinationJobRequest,
+    options?: AxiosRequestConfig
+  ) {
+    return CopyDataApiFp(this.configuration)
+      .updateCopyDestinationJob(
+        requestParameters.id,
+        requestParameters.updateCopyDestinationJobRequest,
+        options
+      )
+      .then((request) => request(this.axios, this.basePath));
+  }
+}
+
+/**
  * DocumentsApi - axios parameter creator
  * @export
  */
@@ -20690,7 +23451,7 @@ export const HitsApiAxiosParamCreator = function (
      * @param {string} id The &#x60;scene&#x60; ID.
      * @param {CreateHitRequest} createHitRequest
      * @param {string} [include] Comma-separated list of relationships to include in response.
-     * @param {string} [fieldsPartRevision] Comma-separated list of fields to return in response. An empty value returns no fields. Due to its potential size, metadata is only returned if explicitly requested.
+     * @param {string} [fieldsPartRevision] Comma-separated list of fields to return in response. An empty value returns no fields. Due to its potential size, metadata is only returned if explicitly requested. See [Sparse fieldsets](https://developer.vertex3d.com/docs/guides/api-conventions#sparse-fieldsets).
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -20766,7 +23527,7 @@ export const HitsApiAxiosParamCreator = function (
      * @param {string} id The &#x60;scene-view&#x60; ID.
      * @param {CreateHitRequest} createHitRequest
      * @param {string} [include] Comma-separated list of relationships to include in response.
-     * @param {string} [fieldsPartRevision] Comma-separated list of fields to return in response. An empty value returns no fields. Due to its potential size, metadata is only returned if explicitly requested.
+     * @param {string} [fieldsPartRevision] Comma-separated list of fields to return in response. An empty value returns no fields. Due to its potential size, metadata is only returned if explicitly requested. See [Sparse fieldsets](https://developer.vertex3d.com/docs/guides/api-conventions#sparse-fieldsets).
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -20856,7 +23617,7 @@ export const HitsApiFp = function (configuration?: Configuration) {
      * @param {string} id The &#x60;scene&#x60; ID.
      * @param {CreateHitRequest} createHitRequest
      * @param {string} [include] Comma-separated list of relationships to include in response.
-     * @param {string} [fieldsPartRevision] Comma-separated list of fields to return in response. An empty value returns no fields. Due to its potential size, metadata is only returned if explicitly requested.
+     * @param {string} [fieldsPartRevision] Comma-separated list of fields to return in response. An empty value returns no fields. Due to its potential size, metadata is only returned if explicitly requested. See [Sparse fieldsets](https://developer.vertex3d.com/docs/guides/api-conventions#sparse-fieldsets).
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -20888,7 +23649,7 @@ export const HitsApiFp = function (configuration?: Configuration) {
      * @param {string} id The &#x60;scene-view&#x60; ID.
      * @param {CreateHitRequest} createHitRequest
      * @param {string} [include] Comma-separated list of relationships to include in response.
-     * @param {string} [fieldsPartRevision] Comma-separated list of fields to return in response. An empty value returns no fields. Due to its potential size, metadata is only returned if explicitly requested.
+     * @param {string} [fieldsPartRevision] Comma-separated list of fields to return in response. An empty value returns no fields. Due to its potential size, metadata is only returned if explicitly requested. See [Sparse fieldsets](https://developer.vertex3d.com/docs/guides/api-conventions#sparse-fieldsets).
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -20935,7 +23696,7 @@ export const HitsApiFactory = function (
      * @param {string} id The &#x60;scene&#x60; ID.
      * @param {CreateHitRequest} createHitRequest
      * @param {string} [include] Comma-separated list of relationships to include in response.
-     * @param {string} [fieldsPartRevision] Comma-separated list of fields to return in response. An empty value returns no fields. Due to its potential size, metadata is only returned if explicitly requested.
+     * @param {string} [fieldsPartRevision] Comma-separated list of fields to return in response. An empty value returns no fields. Due to its potential size, metadata is only returned if explicitly requested. See [Sparse fieldsets](https://developer.vertex3d.com/docs/guides/api-conventions#sparse-fieldsets).
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -20961,7 +23722,7 @@ export const HitsApiFactory = function (
      * @param {string} id The &#x60;scene-view&#x60; ID.
      * @param {CreateHitRequest} createHitRequest
      * @param {string} [include] Comma-separated list of relationships to include in response.
-     * @param {string} [fieldsPartRevision] Comma-separated list of fields to return in response. An empty value returns no fields. Due to its potential size, metadata is only returned if explicitly requested.
+     * @param {string} [fieldsPartRevision] Comma-separated list of fields to return in response. An empty value returns no fields. Due to its potential size, metadata is only returned if explicitly requested. See [Sparse fieldsets](https://developer.vertex3d.com/docs/guides/api-conventions#sparse-fieldsets).
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -21013,7 +23774,7 @@ export interface HitsApiCreateSceneHitRequest {
   readonly include?: string;
 
   /**
-   * Comma-separated list of fields to return in response. An empty value returns no fields. Due to its potential size, metadata is only returned if explicitly requested.
+   * Comma-separated list of fields to return in response. An empty value returns no fields. Due to its potential size, metadata is only returned if explicitly requested. See [Sparse fieldsets](https://developer.vertex3d.com/docs/guides/api-conventions#sparse-fieldsets).
    * @type {string}
    * @memberof HitsApiCreateSceneHit
    */
@@ -21048,7 +23809,7 @@ export interface HitsApiCreateSceneViewHitRequest {
   readonly include?: string;
 
   /**
-   * Comma-separated list of fields to return in response. An empty value returns no fields. Due to its potential size, metadata is only returned if explicitly requested.
+   * Comma-separated list of fields to return in response. An empty value returns no fields. Due to its potential size, metadata is only returned if explicitly requested. See [Sparse fieldsets](https://developer.vertex3d.com/docs/guides/api-conventions#sparse-fieldsets).
    * @type {string}
    * @memberof HitsApiCreateSceneViewHit
    */
@@ -23140,7 +25901,7 @@ export const PartRevisionsApiAxiosParamCreator = function (
     /**
      * Get a `part-revision` by ID.
      * @param {string} id The &#x60;part-revision&#x60; ID.
-     * @param {string} [fieldsPartRevision] Comma-separated list of fields to return in response. An empty value returns no fields. Due to its potential size, metadata is only returned if explicitly requested.
+     * @param {string} [fieldsPartRevision] Comma-separated list of fields to return in response. An empty value returns no fields. Due to its potential size, metadata is only returned if explicitly requested. See [Sparse fieldsets](https://developer.vertex3d.com/docs/guides/api-conventions#sparse-fieldsets).
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -23554,7 +26315,7 @@ export const PartRevisionsApiFp = function (configuration?: Configuration) {
     /**
      * Get a `part-revision` by ID.
      * @param {string} id The &#x60;part-revision&#x60; ID.
-     * @param {string} [fieldsPartRevision] Comma-separated list of fields to return in response. An empty value returns no fields. Due to its potential size, metadata is only returned if explicitly requested.
+     * @param {string} [fieldsPartRevision] Comma-separated list of fields to return in response. An empty value returns no fields. Due to its potential size, metadata is only returned if explicitly requested. See [Sparse fieldsets](https://developer.vertex3d.com/docs/guides/api-conventions#sparse-fieldsets).
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -23752,7 +26513,7 @@ export const PartRevisionsApiFactory = function (
     /**
      * Get a `part-revision` by ID.
      * @param {string} id The &#x60;part-revision&#x60; ID.
-     * @param {string} [fieldsPartRevision] Comma-separated list of fields to return in response. An empty value returns no fields. Due to its potential size, metadata is only returned if explicitly requested.
+     * @param {string} [fieldsPartRevision] Comma-separated list of fields to return in response. An empty value returns no fields. Due to its potential size, metadata is only returned if explicitly requested. See [Sparse fieldsets](https://developer.vertex3d.com/docs/guides/api-conventions#sparse-fieldsets).
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -23899,7 +26660,7 @@ export interface PartRevisionsApiGetPartRevisionRequest {
   readonly id: string;
 
   /**
-   * Comma-separated list of fields to return in response. An empty value returns no fields. Due to its potential size, metadata is only returned if explicitly requested.
+   * Comma-separated list of fields to return in response. An empty value returns no fields. Due to its potential size, metadata is only returned if explicitly requested. See [Sparse fieldsets](https://developer.vertex3d.com/docs/guides/api-conventions#sparse-fieldsets).
    * @type {string}
    * @memberof PartRevisionsApiGetPartRevision
    */
@@ -30379,7 +33140,7 @@ export const SceneItemsApiAxiosParamCreator = function (
     /**
      * Get a `scene-item` by ID.
      * @param {string} id The &#x60;scene-item&#x60; ID.
-     * @param {string} [fieldsSceneItem] Comma-separated list of fields to return in response. An empty value returns no fields. &#x60;boundingBox&#x60;, &#x60;worldTransform&#x60; and &#x60;metadata&#x60; are only returned if explicitly requested.
+     * @param {string} [fieldsSceneItem] Comma-separated list of fields to return in response. An empty value returns no fields. &#x60;boundingBox&#x60;, &#x60;worldTransform&#x60; and &#x60;metadata&#x60; are only returned if explicitly requested. See [Sparse fieldsets](https://developer.vertex3d.com/docs/guides/api-conventions#sparse-fieldsets).
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -30715,7 +33476,7 @@ export const SceneItemsApiFp = function (configuration?: Configuration) {
     /**
      * Get a `scene-item` by ID.
      * @param {string} id The &#x60;scene-item&#x60; ID.
-     * @param {string} [fieldsSceneItem] Comma-separated list of fields to return in response. An empty value returns no fields. &#x60;boundingBox&#x60;, &#x60;worldTransform&#x60; and &#x60;metadata&#x60; are only returned if explicitly requested.
+     * @param {string} [fieldsSceneItem] Comma-separated list of fields to return in response. An empty value returns no fields. &#x60;boundingBox&#x60;, &#x60;worldTransform&#x60; and &#x60;metadata&#x60; are only returned if explicitly requested. See [Sparse fieldsets](https://developer.vertex3d.com/docs/guides/api-conventions#sparse-fieldsets).
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -30883,7 +33644,7 @@ export const SceneItemsApiFactory = function (
     /**
      * Get a `scene-item` by ID.
      * @param {string} id The &#x60;scene-item&#x60; ID.
-     * @param {string} [fieldsSceneItem] Comma-separated list of fields to return in response. An empty value returns no fields. &#x60;boundingBox&#x60;, &#x60;worldTransform&#x60; and &#x60;metadata&#x60; are only returned if explicitly requested.
+     * @param {string} [fieldsSceneItem] Comma-separated list of fields to return in response. An empty value returns no fields. &#x60;boundingBox&#x60;, &#x60;worldTransform&#x60; and &#x60;metadata&#x60; are only returned if explicitly requested. See [Sparse fieldsets](https://developer.vertex3d.com/docs/guides/api-conventions#sparse-fieldsets).
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -31036,7 +33797,7 @@ export interface SceneItemsApiGetSceneItemRequest {
   readonly id: string;
 
   /**
-   * Comma-separated list of fields to return in response. An empty value returns no fields. &#x60;boundingBox&#x60;, &#x60;worldTransform&#x60; and &#x60;metadata&#x60; are only returned if explicitly requested.
+   * Comma-separated list of fields to return in response. An empty value returns no fields. &#x60;boundingBox&#x60;, &#x60;worldTransform&#x60; and &#x60;metadata&#x60; are only returned if explicitly requested. See [Sparse fieldsets](https://developer.vertex3d.com/docs/guides/api-conventions#sparse-fieldsets).
    * @type {string}
    * @memberof SceneItemsApiGetSceneItem
    */
@@ -32036,7 +34797,7 @@ export const SceneViewStatesApiAxiosParamCreator = function (
     /**
      * Get a `scene-view-state` by ID.
      * @param {string} id The &#x60;scene-view-state&#x60; ID.
-     * @param {string} [fieldsSceneViewState] Comma-separated list of fields to return in response. An empty value returns no fields. &#x60;thumbnails&#x60; is only returned if explicitly requested.
+     * @param {string} [fieldsSceneViewState] Comma-separated list of fields to return in response. An empty value returns no fields. &#x60;thumbnails&#x60; is only returned if explicitly requested. See [Sparse fieldsets](https://developer.vertex3d.com/docs/guides/api-conventions#sparse-fieldsets).
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -32098,7 +34859,7 @@ export const SceneViewStatesApiAxiosParamCreator = function (
      * @param {string} id The &#x60;scene&#x60; ID.
      * @param {string} [pageCursor] The cursor for the next page of items.
      * @param {number} [pageSize] The number of items to return.
-     * @param {string} [fieldsSceneViewState] Comma-separated list of fields to return in response. An empty value returns no fields. &#x60;thumbnails&#x60; is only returned if explicitly requested.
+     * @param {string} [fieldsSceneViewState] Comma-separated list of fields to return in response. An empty value returns no fields. &#x60;thumbnails&#x60; is only returned if explicitly requested. See [Sparse fieldsets](https://developer.vertex3d.com/docs/guides/api-conventions#sparse-fieldsets).
      * @param {string} [filterId] Comma-separated list of IDs to filter on.
      * @param {string} [filterSuppliedId] Comma-separated list of supplied IDs to filter on.
      * @param {*} [options] Override http request option.
@@ -32307,7 +35068,7 @@ export const SceneViewStatesApiFp = function (configuration?: Configuration) {
     /**
      * Get a `scene-view-state` by ID.
      * @param {string} id The &#x60;scene-view-state&#x60; ID.
-     * @param {string} [fieldsSceneViewState] Comma-separated list of fields to return in response. An empty value returns no fields. &#x60;thumbnails&#x60; is only returned if explicitly requested.
+     * @param {string} [fieldsSceneViewState] Comma-separated list of fields to return in response. An empty value returns no fields. &#x60;thumbnails&#x60; is only returned if explicitly requested. See [Sparse fieldsets](https://developer.vertex3d.com/docs/guides/api-conventions#sparse-fieldsets).
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -32336,7 +35097,7 @@ export const SceneViewStatesApiFp = function (configuration?: Configuration) {
      * @param {string} id The &#x60;scene&#x60; ID.
      * @param {string} [pageCursor] The cursor for the next page of items.
      * @param {number} [pageSize] The number of items to return.
-     * @param {string} [fieldsSceneViewState] Comma-separated list of fields to return in response. An empty value returns no fields. &#x60;thumbnails&#x60; is only returned if explicitly requested.
+     * @param {string} [fieldsSceneViewState] Comma-separated list of fields to return in response. An empty value returns no fields. &#x60;thumbnails&#x60; is only returned if explicitly requested. See [Sparse fieldsets](https://developer.vertex3d.com/docs/guides/api-conventions#sparse-fieldsets).
      * @param {string} [filterId] Comma-separated list of IDs to filter on.
      * @param {string} [filterSuppliedId] Comma-separated list of supplied IDs to filter on.
      * @param {*} [options] Override http request option.
@@ -32444,7 +35205,7 @@ export const SceneViewStatesApiFactory = function (
     /**
      * Get a `scene-view-state` by ID.
      * @param {string} id The &#x60;scene-view-state&#x60; ID.
-     * @param {string} [fieldsSceneViewState] Comma-separated list of fields to return in response. An empty value returns no fields. &#x60;thumbnails&#x60; is only returned if explicitly requested.
+     * @param {string} [fieldsSceneViewState] Comma-separated list of fields to return in response. An empty value returns no fields. &#x60;thumbnails&#x60; is only returned if explicitly requested. See [Sparse fieldsets](https://developer.vertex3d.com/docs/guides/api-conventions#sparse-fieldsets).
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -32462,7 +35223,7 @@ export const SceneViewStatesApiFactory = function (
      * @param {string} id The &#x60;scene&#x60; ID.
      * @param {string} [pageCursor] The cursor for the next page of items.
      * @param {number} [pageSize] The number of items to return.
-     * @param {string} [fieldsSceneViewState] Comma-separated list of fields to return in response. An empty value returns no fields. &#x60;thumbnails&#x60; is only returned if explicitly requested.
+     * @param {string} [fieldsSceneViewState] Comma-separated list of fields to return in response. An empty value returns no fields. &#x60;thumbnails&#x60; is only returned if explicitly requested. See [Sparse fieldsets](https://developer.vertex3d.com/docs/guides/api-conventions#sparse-fieldsets).
      * @param {string} [filterId] Comma-separated list of IDs to filter on.
      * @param {string} [filterSuppliedId] Comma-separated list of supplied IDs to filter on.
      * @param {*} [options] Override http request option.
@@ -32557,7 +35318,7 @@ export interface SceneViewStatesApiGetSceneViewStateRequest {
   readonly id: string;
 
   /**
-   * Comma-separated list of fields to return in response. An empty value returns no fields. &#x60;thumbnails&#x60; is only returned if explicitly requested.
+   * Comma-separated list of fields to return in response. An empty value returns no fields. &#x60;thumbnails&#x60; is only returned if explicitly requested. See [Sparse fieldsets](https://developer.vertex3d.com/docs/guides/api-conventions#sparse-fieldsets).
    * @type {string}
    * @memberof SceneViewStatesApiGetSceneViewState
    */
@@ -32592,7 +35353,7 @@ export interface SceneViewStatesApiGetSceneViewStatesRequest {
   readonly pageSize?: number;
 
   /**
-   * Comma-separated list of fields to return in response. An empty value returns no fields. &#x60;thumbnails&#x60; is only returned if explicitly requested.
+   * Comma-separated list of fields to return in response. An empty value returns no fields. &#x60;thumbnails&#x60; is only returned if explicitly requested. See [Sparse fieldsets](https://developer.vertex3d.com/docs/guides/api-conventions#sparse-fieldsets).
    * @type {string}
    * @memberof SceneViewStatesApiGetSceneViewStates
    */
@@ -32993,7 +35754,7 @@ export const SceneViewsApiAxiosParamCreator = function (
      * Get a `scene-item` within a view by ID.
      * @param {string} id The &#x60;scene-view&#x60; ID.
      * @param {string} itemId The &#x60;scene-item&#x60; ID.
-     * @param {string} [fieldsSceneItem] Comma-separated list of fields to return in response. An empty value returns no fields. &#x60;boundingBox&#x60;, &#x60;worldTransform&#x60; and &#x60;metadata&#x60; are only returned if explicitly requested.
+     * @param {string} [fieldsSceneItem] Comma-separated list of fields to return in response. An empty value returns no fields. &#x60;boundingBox&#x60;, &#x60;worldTransform&#x60; and &#x60;metadata&#x60; are only returned if explicitly requested. See [Sparse fieldsets](https://developer.vertex3d.com/docs/guides/api-conventions#sparse-fieldsets).
      * @param {string} [include] Comma-separated list of relationships to include in response.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -33306,7 +36067,7 @@ export const SceneViewsApiFp = function (configuration?: Configuration) {
      * Get a `scene-item` within a view by ID.
      * @param {string} id The &#x60;scene-view&#x60; ID.
      * @param {string} itemId The &#x60;scene-item&#x60; ID.
-     * @param {string} [fieldsSceneItem] Comma-separated list of fields to return in response. An empty value returns no fields. &#x60;boundingBox&#x60;, &#x60;worldTransform&#x60; and &#x60;metadata&#x60; are only returned if explicitly requested.
+     * @param {string} [fieldsSceneItem] Comma-separated list of fields to return in response. An empty value returns no fields. &#x60;boundingBox&#x60;, &#x60;worldTransform&#x60; and &#x60;metadata&#x60; are only returned if explicitly requested. See [Sparse fieldsets](https://developer.vertex3d.com/docs/guides/api-conventions#sparse-fieldsets).
      * @param {string} [include] Comma-separated list of relationships to include in response.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -33464,7 +36225,7 @@ export const SceneViewsApiFactory = function (
      * Get a `scene-item` within a view by ID.
      * @param {string} id The &#x60;scene-view&#x60; ID.
      * @param {string} itemId The &#x60;scene-item&#x60; ID.
-     * @param {string} [fieldsSceneItem] Comma-separated list of fields to return in response. An empty value returns no fields. &#x60;boundingBox&#x60;, &#x60;worldTransform&#x60; and &#x60;metadata&#x60; are only returned if explicitly requested.
+     * @param {string} [fieldsSceneItem] Comma-separated list of fields to return in response. An empty value returns no fields. &#x60;boundingBox&#x60;, &#x60;worldTransform&#x60; and &#x60;metadata&#x60; are only returned if explicitly requested. See [Sparse fieldsets](https://developer.vertex3d.com/docs/guides/api-conventions#sparse-fieldsets).
      * @param {string} [include] Comma-separated list of relationships to include in response.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -33615,7 +36376,7 @@ export interface SceneViewsApiGetViewSceneItemRequest {
   readonly itemId: string;
 
   /**
-   * Comma-separated list of fields to return in response. An empty value returns no fields. &#x60;boundingBox&#x60;, &#x60;worldTransform&#x60; and &#x60;metadata&#x60; are only returned if explicitly requested.
+   * Comma-separated list of fields to return in response. An empty value returns no fields. &#x60;boundingBox&#x60;, &#x60;worldTransform&#x60; and &#x60;metadata&#x60; are only returned if explicitly requested. See [Sparse fieldsets](https://developer.vertex3d.com/docs/guides/api-conventions#sparse-fieldsets).
    * @type {string}
    * @memberof SceneViewsApiGetViewSceneItem
    */
@@ -34000,7 +36761,7 @@ export const ScenesApiAxiosParamCreator = function (
     /**
      * Get a `scene` by ID.
      * @param {string} id The &#x60;scene&#x60; ID.
-     * @param {string} [fieldsScene] Comma-separated list of fields to return in response. An empty value returns no fields. &#x60;sceneItemCount&#x60; and &#x60;metadata&#x60; are only returned if explicitly requested.
+     * @param {string} [fieldsScene] Comma-separated list of fields to return in response. An empty value returns no fields. &#x60;sceneItemCount&#x60; and &#x60;metadata&#x60; are only returned if explicitly requested. See [Sparse fieldsets](https://developer.vertex3d.com/docs/guides/api-conventions#sparse-fieldsets).
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -34062,7 +36823,7 @@ export const ScenesApiAxiosParamCreator = function (
      * @param {number} [pageSize] The number of items to return.
      * @param {FilterExpression} [filterName] A filter for the &#x60;name&#x60;. The canonical form is a filter expression such as &#x60;filter[name][contains]&#x3D;...&#x60;. The deprecated legacy &#x60;filter[name]&#x3D;name-1&#x60; exact-match form is also accepted for a single value for backwards compatibility. It is not a CSV list: a comma-separated value such as &#x60;filter[name]&#x3D;name-1,name-2&#x60; is treated as one literal name containing a comma, not as two names, and will not match either &#x60;name-1&#x60; or &#x60;name-2&#x60;.  To match against multiple values, repeat the filter under the &#x60;or&#x60; operator. For example, &#x60;filter[name][or]&#x3D;foo&amp;filter[name][or]&#x3D;bar&#x60; matches scenes whose name is exactly &#x60;foo&#x60; or &#x60;bar&#x60;. The same pattern works with &#x60;contains&#x60;: &#x60;filter[name][or][contains]&#x3D;foo&amp;filter[name][or][contains]&#x3D;bar&#x60; matches scenes whose name contains &#x60;foo&#x60; or contains &#x60;bar&#x60;. Repeating a filter without &#x60;or&#x60; combines the values with &#x60;and&#x60; instead, which is unlikely to be satisfiable for a single scalar attribute like &#x60;name&#x60;.
      * @param {FilterExpression} [filterSuppliedId] A filter for the &#x60;suppliedId&#x60;. The canonical form is a filter expression such as &#x60;filter[suppliedId][contains]&#x3D;...&#x60;. The deprecated legacy &#x60;filter[suppliedId]&#x3D;id-1&#x60; exact-match form is also accepted for a single value for backwards compatibility. It is not a CSV list: a comma-separated value such as &#x60;filter[suppliedId]&#x3D;id-1,id-2&#x60; is treated as one literal supplied ID containing a comma, not as two supplied IDs, and will not match either &#x60;id-1&#x60; or &#x60;id-2&#x60;.  To match multiple supplied IDs, repeat the filter under the &#x60;or&#x60; operator. For example, &#x60;filter[suppliedId][or]&#x3D;id-1&amp;filter[suppliedId][or]&#x3D;id-2&#x60; matches scenes whose supplied ID is exactly &#x60;id-1&#x60; or &#x60;id-2&#x60;. The same pattern works with &#x60;contains&#x60;: &#x60;filter[suppliedId][or][contains]&#x3D;id-1&amp;filter[suppliedId][or][contains]&#x3D;id-2&#x60; matches scenes whose supplied ID contains &#x60;id-1&#x60; or contains &#x60;id-2&#x60;. Repeating a filter without &#x60;or&#x60; combines the values with &#x60;and&#x60; instead, which is unlikely to be satisfiable for a single scalar attribute like &#x60;suppliedId&#x60;.
-     * @param {string} [fieldsScene] Comma-separated list of fields to return in response. An empty value returns no fields. &#x60;metadata&#x60; is only returned if explicitly requested.
+     * @param {string} [fieldsScene] Comma-separated list of fields to return in response. An empty value returns no fields. &#x60;metadata&#x60; is only returned if explicitly requested. See [Sparse fieldsets](https://developer.vertex3d.com/docs/guides/api-conventions#sparse-fieldsets).
      * @param {{ [key: string]: string; }} [filterMetadata] Filter scenes that contain all the given metadata key-value pairs. Should be specified in query parameter map notation: &#x60;filter[metadata][key1]&#x3D;value1&amp;filter[metadata][key]&#x3D;value2&#x60;.
      * @param {string} [filterSceneItemsSourcePartRevision] Comma-separated list of scene-item source part revision IDs to filter on.
      * @param {string} [filterSceneItemsSourceGeometrySet] Comma-separated list of scene-item source geometry set IDs to filter on.
@@ -34374,7 +37135,7 @@ export const ScenesApiFp = function (configuration?: Configuration) {
     /**
      * Get a `scene` by ID.
      * @param {string} id The &#x60;scene&#x60; ID.
-     * @param {string} [fieldsScene] Comma-separated list of fields to return in response. An empty value returns no fields. &#x60;sceneItemCount&#x60; and &#x60;metadata&#x60; are only returned if explicitly requested.
+     * @param {string} [fieldsScene] Comma-separated list of fields to return in response. An empty value returns no fields. &#x60;sceneItemCount&#x60; and &#x60;metadata&#x60; are only returned if explicitly requested. See [Sparse fieldsets](https://developer.vertex3d.com/docs/guides/api-conventions#sparse-fieldsets).
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -34403,7 +37164,7 @@ export const ScenesApiFp = function (configuration?: Configuration) {
      * @param {number} [pageSize] The number of items to return.
      * @param {FilterExpression} [filterName] A filter for the &#x60;name&#x60;. The canonical form is a filter expression such as &#x60;filter[name][contains]&#x3D;...&#x60;. The deprecated legacy &#x60;filter[name]&#x3D;name-1&#x60; exact-match form is also accepted for a single value for backwards compatibility. It is not a CSV list: a comma-separated value such as &#x60;filter[name]&#x3D;name-1,name-2&#x60; is treated as one literal name containing a comma, not as two names, and will not match either &#x60;name-1&#x60; or &#x60;name-2&#x60;.  To match against multiple values, repeat the filter under the &#x60;or&#x60; operator. For example, &#x60;filter[name][or]&#x3D;foo&amp;filter[name][or]&#x3D;bar&#x60; matches scenes whose name is exactly &#x60;foo&#x60; or &#x60;bar&#x60;. The same pattern works with &#x60;contains&#x60;: &#x60;filter[name][or][contains]&#x3D;foo&amp;filter[name][or][contains]&#x3D;bar&#x60; matches scenes whose name contains &#x60;foo&#x60; or contains &#x60;bar&#x60;. Repeating a filter without &#x60;or&#x60; combines the values with &#x60;and&#x60; instead, which is unlikely to be satisfiable for a single scalar attribute like &#x60;name&#x60;.
      * @param {FilterExpression} [filterSuppliedId] A filter for the &#x60;suppliedId&#x60;. The canonical form is a filter expression such as &#x60;filter[suppliedId][contains]&#x3D;...&#x60;. The deprecated legacy &#x60;filter[suppliedId]&#x3D;id-1&#x60; exact-match form is also accepted for a single value for backwards compatibility. It is not a CSV list: a comma-separated value such as &#x60;filter[suppliedId]&#x3D;id-1,id-2&#x60; is treated as one literal supplied ID containing a comma, not as two supplied IDs, and will not match either &#x60;id-1&#x60; or &#x60;id-2&#x60;.  To match multiple supplied IDs, repeat the filter under the &#x60;or&#x60; operator. For example, &#x60;filter[suppliedId][or]&#x3D;id-1&amp;filter[suppliedId][or]&#x3D;id-2&#x60; matches scenes whose supplied ID is exactly &#x60;id-1&#x60; or &#x60;id-2&#x60;. The same pattern works with &#x60;contains&#x60;: &#x60;filter[suppliedId][or][contains]&#x3D;id-1&amp;filter[suppliedId][or][contains]&#x3D;id-2&#x60; matches scenes whose supplied ID contains &#x60;id-1&#x60; or contains &#x60;id-2&#x60;. Repeating a filter without &#x60;or&#x60; combines the values with &#x60;and&#x60; instead, which is unlikely to be satisfiable for a single scalar attribute like &#x60;suppliedId&#x60;.
-     * @param {string} [fieldsScene] Comma-separated list of fields to return in response. An empty value returns no fields. &#x60;metadata&#x60; is only returned if explicitly requested.
+     * @param {string} [fieldsScene] Comma-separated list of fields to return in response. An empty value returns no fields. &#x60;metadata&#x60; is only returned if explicitly requested. See [Sparse fieldsets](https://developer.vertex3d.com/docs/guides/api-conventions#sparse-fieldsets).
      * @param {{ [key: string]: string; }} [filterMetadata] Filter scenes that contain all the given metadata key-value pairs. Should be specified in query parameter map notation: &#x60;filter[metadata][key1]&#x3D;value1&amp;filter[metadata][key]&#x3D;value2&#x60;.
      * @param {string} [filterSceneItemsSourcePartRevision] Comma-separated list of scene-item source part revision IDs to filter on.
      * @param {string} [filterSceneItemsSourceGeometrySet] Comma-separated list of scene-item source geometry set IDs to filter on.
@@ -34552,7 +37313,7 @@ export const ScenesApiFactory = function (
     /**
      * Get a `scene` by ID.
      * @param {string} id The &#x60;scene&#x60; ID.
-     * @param {string} [fieldsScene] Comma-separated list of fields to return in response. An empty value returns no fields. &#x60;sceneItemCount&#x60; and &#x60;metadata&#x60; are only returned if explicitly requested.
+     * @param {string} [fieldsScene] Comma-separated list of fields to return in response. An empty value returns no fields. &#x60;sceneItemCount&#x60; and &#x60;metadata&#x60; are only returned if explicitly requested. See [Sparse fieldsets](https://developer.vertex3d.com/docs/guides/api-conventions#sparse-fieldsets).
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
@@ -34571,7 +37332,7 @@ export const ScenesApiFactory = function (
      * @param {number} [pageSize] The number of items to return.
      * @param {FilterExpression} [filterName] A filter for the &#x60;name&#x60;. The canonical form is a filter expression such as &#x60;filter[name][contains]&#x3D;...&#x60;. The deprecated legacy &#x60;filter[name]&#x3D;name-1&#x60; exact-match form is also accepted for a single value for backwards compatibility. It is not a CSV list: a comma-separated value such as &#x60;filter[name]&#x3D;name-1,name-2&#x60; is treated as one literal name containing a comma, not as two names, and will not match either &#x60;name-1&#x60; or &#x60;name-2&#x60;.  To match against multiple values, repeat the filter under the &#x60;or&#x60; operator. For example, &#x60;filter[name][or]&#x3D;foo&amp;filter[name][or]&#x3D;bar&#x60; matches scenes whose name is exactly &#x60;foo&#x60; or &#x60;bar&#x60;. The same pattern works with &#x60;contains&#x60;: &#x60;filter[name][or][contains]&#x3D;foo&amp;filter[name][or][contains]&#x3D;bar&#x60; matches scenes whose name contains &#x60;foo&#x60; or contains &#x60;bar&#x60;. Repeating a filter without &#x60;or&#x60; combines the values with &#x60;and&#x60; instead, which is unlikely to be satisfiable for a single scalar attribute like &#x60;name&#x60;.
      * @param {FilterExpression} [filterSuppliedId] A filter for the &#x60;suppliedId&#x60;. The canonical form is a filter expression such as &#x60;filter[suppliedId][contains]&#x3D;...&#x60;. The deprecated legacy &#x60;filter[suppliedId]&#x3D;id-1&#x60; exact-match form is also accepted for a single value for backwards compatibility. It is not a CSV list: a comma-separated value such as &#x60;filter[suppliedId]&#x3D;id-1,id-2&#x60; is treated as one literal supplied ID containing a comma, not as two supplied IDs, and will not match either &#x60;id-1&#x60; or &#x60;id-2&#x60;.  To match multiple supplied IDs, repeat the filter under the &#x60;or&#x60; operator. For example, &#x60;filter[suppliedId][or]&#x3D;id-1&amp;filter[suppliedId][or]&#x3D;id-2&#x60; matches scenes whose supplied ID is exactly &#x60;id-1&#x60; or &#x60;id-2&#x60;. The same pattern works with &#x60;contains&#x60;: &#x60;filter[suppliedId][or][contains]&#x3D;id-1&amp;filter[suppliedId][or][contains]&#x3D;id-2&#x60; matches scenes whose supplied ID contains &#x60;id-1&#x60; or contains &#x60;id-2&#x60;. Repeating a filter without &#x60;or&#x60; combines the values with &#x60;and&#x60; instead, which is unlikely to be satisfiable for a single scalar attribute like &#x60;suppliedId&#x60;.
-     * @param {string} [fieldsScene] Comma-separated list of fields to return in response. An empty value returns no fields. &#x60;metadata&#x60; is only returned if explicitly requested.
+     * @param {string} [fieldsScene] Comma-separated list of fields to return in response. An empty value returns no fields. &#x60;metadata&#x60; is only returned if explicitly requested. See [Sparse fieldsets](https://developer.vertex3d.com/docs/guides/api-conventions#sparse-fieldsets).
      * @param {{ [key: string]: string; }} [filterMetadata] Filter scenes that contain all the given metadata key-value pairs. Should be specified in query parameter map notation: &#x60;filter[metadata][key1]&#x3D;value1&amp;filter[metadata][key]&#x3D;value2&#x60;.
      * @param {string} [filterSceneItemsSourcePartRevision] Comma-separated list of scene-item source part revision IDs to filter on.
      * @param {string} [filterSceneItemsSourceGeometrySet] Comma-separated list of scene-item source geometry set IDs to filter on.
@@ -34699,7 +37460,7 @@ export interface ScenesApiGetSceneRequest {
   readonly id: string;
 
   /**
-   * Comma-separated list of fields to return in response. An empty value returns no fields. &#x60;sceneItemCount&#x60; and &#x60;metadata&#x60; are only returned if explicitly requested.
+   * Comma-separated list of fields to return in response. An empty value returns no fields. &#x60;sceneItemCount&#x60; and &#x60;metadata&#x60; are only returned if explicitly requested. See [Sparse fieldsets](https://developer.vertex3d.com/docs/guides/api-conventions#sparse-fieldsets).
    * @type {string}
    * @memberof ScenesApiGetScene
    */
@@ -34741,7 +37502,7 @@ export interface ScenesApiGetScenesRequest {
   readonly filterSuppliedId?: FilterExpression;
 
   /**
-   * Comma-separated list of fields to return in response. An empty value returns no fields. &#x60;metadata&#x60; is only returned if explicitly requested.
+   * Comma-separated list of fields to return in response. An empty value returns no fields. &#x60;metadata&#x60; is only returned if explicitly requested. See [Sparse fieldsets](https://developer.vertex3d.com/docs/guides/api-conventions#sparse-fieldsets).
    * @type {string}
    * @memberof ScenesApiGetScenes
    */
